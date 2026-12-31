@@ -740,7 +740,17 @@ const education = [
         fr: 'Master of Science labellisé CGE (Conférence des Grandes Écoles) en Big Data et intelligence artificielle : infrastructures de données massives, préparation des données, Machine & Deep Learning, puis déploiement de solutions IA (API, MLOps, CI/CD, cloud).',
         en: 'CGE-accredited (Conférence des Grandes Écoles) Master of Science in Big Data and artificial intelligence: large-scale data infrastructures, data preparation, Machine & Deep Learning, and deployment of AI solutions (APIs, MLOps, CI/CD, cloud).',
       },
-      topics: ['Big Data', 'Machine Learning', 'Deep Learning', 'MLOps', 'Hadoop / Spark', 'SQL / NoSQL', 'Cloud'],
+      topics: [
+        { fr: 'Gestion répartie du Big Data', en: 'Distributed Big Data management' },
+        { fr: 'NoSQL & lacs de données', en: 'NoSQL & data lakes' },
+        { fr: 'Intelligence artificielle', en: 'Artificial intelligence' },
+        'SQL & Oracle',
+        { fr: 'Programmation cloud', en: 'Cloud programming' },
+        'Agile & DevOps',
+        { fr: 'Cybersécurité', en: 'Cybersecurity' },
+        { fr: 'Développement web/mobile full stack', en: 'Full-stack web/mobile development' },
+        { fr: 'Réalité augmentée & virtuelle', en: 'Augmented & virtual reality' },
+      ],
     },
   },
   {
@@ -748,6 +758,11 @@ const education = [
     school: 'IT University',
     country: { fr: 'Madagascar', en: 'Madagascar' },
     period: { fr: '2025 – 2026', en: '2025 – 2026' },
+    cvDetails: true, // matières reprises aussi dans le CV
+    details: {
+      fr: 'Machine Learning, pratique de l’IA, Hadoop, programmation distribuée, bases de données d’entreprise, cybersécurité, recherche opérationnelle, conception de projet d’entreprise.',
+      en: 'Machine Learning, applied AI, Hadoop, distributed programming, enterprise databases, cybersecurity, operations research, enterprise project design.',
+    },
   },
   {
     degree: {
@@ -1237,7 +1252,7 @@ const UI_STRINGS = {
     'cv.skills': 'Compétences techniques',
     'cv.education': 'Formation',
     'cv.stack': 'Environnement technique',
-    'cv.topics': 'Spécialités',
+    'cv.topics': 'Matières',
     'cv.extras': 'Langues & centres d’intérêt',
     'cv.remote': 'Full remote',
     'cv.portfolio': 'Portfolio et études de cas',
@@ -1383,7 +1398,7 @@ const UI_STRINGS = {
     'cv.skills': 'Technical skills',
     'cv.education': 'Education',
     'cv.stack': 'Tech environment',
-    'cv.topics': 'Focus areas',
+    'cv.topics': 'Coursework',
     'cv.extras': 'Languages & interests',
     'cv.remote': 'Fully remote',
     'cv.portfolio': 'Portfolio and case studies',
