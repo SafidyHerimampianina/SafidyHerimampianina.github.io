@@ -63,6 +63,62 @@
     </image:image>
   </url>
   <url>
+    <loc>https://safidyherimampianina.github.io/services/developpeur-java-spring-boot/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://safidyherimampianina.github.io/services/developpeur-java-spring-boot/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/services/java-spring-boot-developer/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/services/developpeur-java-spring-boot/" />
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://safidyherimampianina.github.io/services/java-spring-boot-developer/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://safidyherimampianina.github.io/services/developpeur-java-spring-boot/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/services/java-spring-boot-developer/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/services/developpeur-java-spring-boot/" />
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://safidyherimampianina.github.io/services/application-metier-sur-mesure/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://safidyherimampianina.github.io/services/application-metier-sur-mesure/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/services/custom-business-software/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/services/application-metier-sur-mesure/" />
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://safidyherimampianina.github.io/services/custom-business-software/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://safidyherimampianina.github.io/services/application-metier-sur-mesure/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/services/custom-business-software/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/services/application-metier-sur-mesure/" />
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://safidyherimampianina.github.io/services/site-e-commerce/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://safidyherimampianina.github.io/services/site-e-commerce/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/services/ecommerce-website-development/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/services/site-e-commerce/" />
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://safidyherimampianina.github.io/services/ecommerce-website-development/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://safidyherimampianina.github.io/services/site-e-commerce/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/services/ecommerce-website-development/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/services/site-e-commerce/" />
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://safidyherimampianina.github.io/services/ci-cd-azure-devops/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://safidyherimampianina.github.io/services/ci-cd-azure-devops/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/services/azure-devops-ci-cd-consultant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/services/ci-cd-azure-devops/" />
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://safidyherimampianina.github.io/services/azure-devops-ci-cd-consultant/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://safidyherimampianina.github.io/services/ci-cd-azure-devops/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/services/azure-devops-ci-cd-consultant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/services/ci-cd-azure-devops/" />
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://safidyherimampianina.github.io/projets/async/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://safidyherimampianina.github.io/projets/async/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/async/" />

@@ -13,7 +13,7 @@ export const readFile = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8')
 
 // js/data.js est un script classique : on l'exécute dans un bac à sable pour lire ses constantes.
 export const data = vm.runInNewContext(`${readFile('js/data.js')}
-;({ profile, expertise, skillCategories, strengths, projectFilters, projects, experiences, education, faq, seo, cv, UI_STRINGS })`);
+;({ profile, expertise, skillCategories, strengths, projectFilters, projects, experiences, education, faq, services, seo, cv, UI_STRINGS })`);
 
 /** Texte dans la langue demandée : { fr, en } ou valeur simple. */
 export const l = (value, lang) => (value && typeof value === 'object' && !Array.isArray(value) ? (value[lang] ?? value.fr) : (value ?? ''));

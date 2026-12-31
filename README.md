@@ -16,6 +16,7 @@ index.html              La page française (structure, balises SEO ; contenu pr�
 en.html                 La page anglaise — générée, ne pas modifier
 projets/<id>/           Une page par étude de cas, en français — générées
 projects/<id>/          Les mêmes pages, en anglais — générées
+services/<slug>/        Une page par service, en français et en anglais — générées
 tools/prerender.mjs     Pré-rendu : contenu en dur, en.html, pages projets, données structurées, sitemap.xml
 tools/cv.mjs            CV en PDF (français et anglais), à partir de js/data.js
 tools/shared.mjs        Outils communs aux deux scripts (lecture de js/data.js, Chrome)
@@ -48,6 +49,7 @@ Après une modification, rechargez simplement la page, puis lancez `node tools/p
 | Compétences / points forts     | `skillCategories`, `strengths`             |
 | Projets (études de cas)        | `projects`                                 |
 | Expériences et missions        | `experiences`                              |
+| Pages de services              | `services`                                 |
 | Formation                      | `education`                                |
 | Étapes « Ma façon de travailler » | `processSteps`                          |
 | Questions fréquentes           | `faq`                                      |
@@ -154,7 +156,7 @@ Le script (Node 18+ et Google Chrome, sans aucune dépendance à installer) ouvr
 - écrit en dur dans `index.html` tout le contenu affiché par `js/script.js` (projets, expériences, compétences, FAQ…),
   pour que Google, Bing et les robots qui n'exécutent pas JavaScript lisent toute la page ;
 - génère `en.html`, la page anglaise complète ;
-- génère une page par étude de cas, en français et en anglais ;
+- génère une page par étude de cas et par service, en français et en anglais ;
 - met à jour les balises `<head>`, les données structurées (Person, ProfilePage, FAQPage, BreadcrumbList) et `sitemap.xml`.
 
 Il n'écrit que les fichiers dont le contenu change et ne touche pas aux dates des autres. Le titre et la description

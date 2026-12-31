@@ -394,6 +394,11 @@ const Render = (() => {
 
   const tags = (items) => items.map((s) => `<li class="tag">${esc(l(s))}</li>`).join('');
   const bullets = (items) => items.map((s) => `<li>${esc(s)}</li>`).join('');
+  /** Lien vers une page de service, avec son titre : un intitulé précis aide le lecteur et Google. */
+  const serviceLink = (id) => {
+    const s = services.find((x) => x.id === id);
+    return `<a class="service__link" href="${esc(`${seo.services}/${l(s.slug)}/`)}">${esc(l(s.title))}</a>`;
+  };
   /** Page statique d'une étude de cas (générée par tools/prerender.mjs), relative à la racine du site. */
   const projectHref = (p) => `${seo.projects[I18n.getLang()]}/${p.id}/`;
 
@@ -455,9 +460,11 @@ const Render = (() => {
           <p class="service__sub">${esc(l(e.subtitle))}</p>
           <p class="service__text">${esc(l(e.text))}</p>
           <ul class="tags">${tags(e.tech)}</ul>
+          ${serviceLink(e.service)}
         </article>`,
       )
       .join('');
+    $('#services-team').innerHTML = `${esc(t('expertise.team'))} ${serviceLink('java')}`;
 
     renderDelivery();
 
@@ -1256,7 +1263,10 @@ const Main = (() => {
   if (params.get('lang') === 'en' || params.get('lang') === 'fr') setLang(params.get('lang'));
 
   function syncLangButtons() {
-    $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
+    $$('[data-lang]').forEach((a) => {
+      if (a.dataset.lang === getLang()) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   }
 
   /* ---------- Menu mobile ---------- */
@@ -1328,7 +1338,11 @@ const Main = (() => {
         return;
       }
       const langBtn = e.target.closest('[data-lang]');
-      if (langBtn) return setLang(langBtn.dataset.lang);
+      // Vrais liens (suivis par Google) ; un clic simple change la langue sans recharger.
+      if (langBtn && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
+        e.preventDefault();
+        return setLang(langBtn.dataset.lang);
+      }
 
       const skill = e.target.closest('[data-skill-filter]');
       if (skill) return setSkillFilter(skill.dataset.skillFilter);

@@ -12,9 +12,10 @@
  *   en.html          page anglaise, générée à partir de index.html
  *   projets/<id>/    une page par étude de cas, en français
  *   projects/<id>/   la même page, en anglais
+ *   services/<slug>/  une page par service, en français et en anglais
  *   sitemap.xml      toutes les pages, avec leurs versions linguistiques
  *
- * Ne modifiez pas à la main en.html, projets/, projects/ ni sitemap.xml : ils sont réécrits à chaque exécution.
+ * Ne modifiez pas à la main en.html, projets/, projects/, services/ ni sitemap.xml : ils sont réécrits à chaque exécution.
  * Prérequis : Node 18+ et Google Chrome (ou Chromium). Autre emplacement : CHROME=/chemin/vers/chrome node tools/prerender.mjs
  */
 import { execFileSync } from 'node:child_process';
@@ -25,15 +26,19 @@ import { LANGS, ROOT, data, escAttr, escText, findChrome, l, readFile, t } from 
 
 const TODAY = new Date().toLocaleDateString('sv'); // AAAA-MM-JJ (date locale)
 
-const { profile, projects, seo } = data;
+const { profile, projects, seo, services } = data;
 const SITE = profile.website;
 const NAME = `${profile.firstName} ${profile.lastName}`;
 const PERSON = { '@id': `${SITE}#person` };
+/** Rappel de la personne sur les pages internes : Google lit chaque page séparément. */
+const AUTHOR = { '@type': 'Person', ...PERSON, name: NAME, url: SITE };
 const WEBSITE = { '@id': `${SITE}#website` };
 const unique = (list) => [...new Set(list)];
 
 const homeURL = (lang) => SITE + seo.home[lang];
 const projectPath = (p, lang) => `${seo.projects[lang]}/${p.id}/`;
+const servicePath = (s, lang) => `${seo.services}/${l(s.slug, lang)}/`;
+const serviceURL = (s, lang) => SITE + servicePath(s, lang);
 const projectURL = (p, lang) => SITE + projectPath(p, lang);
 
 /** Remplace la première occurrence de `re`, ou s'arrête si le modèle a disparu du HTML. */
@@ -46,7 +51,7 @@ function replaceOnce(html, re, replacement, label) {
 /** Conteneurs remplis par js/script.js (innerHTML) et textes simples (textContent). */
 const CAPTURE_HTML = [
   'nav-socials', 'menu-links', 'about-meta', 'interests', 'stats', 'education-list', 'experience-list', 'levels',
-  'skill-filters', 'skills-grid', 'expertise-cards', 'project-filters', 'projects', 'clients', 'process-steps',
+  'skill-filters', 'skills-grid', 'expertise-cards', 'services-team', 'project-filters', 'projects', 'clients', 'process-steps',
   'delivery-intro', 'pipeline', 'delivery-benefits', 'faq-list', 'contact-info', 'footer-socials',
 ];
 const CAPTURE_TEXT = ['hero-line', 'about-heading', 'about-text', 'footer-copy'];
@@ -244,14 +249,121 @@ function homePage(source, lang, snap, date) {
   return html;
 }
 
-/* ════════════════════ pages « étude de cas » ════════════════════ */
+/* ════════════════════ gabarit des pages internes ════════════════════ */
 const BRAND_MARK =
   '<svg viewBox="57 40 96.5 109" width="18" height="20"><path fill="currentColor" d="M143 42V67.5H90.5C86.2 67.5 84.6 72.3 86.8 75.8L116.5 108H96C72 108 59 96 59 79V71C59 54 69 42 85 42ZM100.5 79.5H118C138 79.5 151.5 91 151.5 107V121C151.5 136 140 147 124 147H60V121H120C124.6 121 127.5 117.4 127 113.6Z" /></svg>';
 
-function projectPage(p, lang, snap, date) {
+const caseLink = (href, name, note = '') => `<li><a href="${href}">${escText(name)}${note && `<span>${escText(note)}</span>`}</a></li>`;
+const projectLink = (p, lang) => caseLink(`../../${projectPath(p, lang)}`, l(p.title, lang), [p.client, l(p.year, lang)].filter(Boolean).join(' · '));
+const serviceLink = (s, lang) => caseLink(`../../${servicePath(s, lang)}`, l(s.title, lang));
+
+function moreNav(id, title, links) {
+  return `<nav class="case-page__more" aria-labelledby="${id}">
+        <h2 id="${id}">${escText(title)}</h2>
+        <ul>
+          ${links.join('\n          ')}
+        </ul>
+      </nav>`;
+}
+
+function breadcrumb(lang, parent, title, url) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('case.home', lang), item: homeURL(lang) },
+      { '@type': 'ListItem', position: 2, name: parent.name, item: `${homeURL(lang)}#${parent.anchor}` },
+      { '@type': 'ListItem', position: 3, name: title, item: url },
+    ],
+  };
+}
+
+/** Gabarit commun aux pages internes : <head>, en-tête, fil d'Ariane, appel à l'action, pied de page. */
+function innerPage({ lang, urls, title, headTitle, ogTitle, description, image, graph, parent, article, ctaTitle, more, snap }) {
   const root = '../../';
   const home = root + seo.home[lang];
   const other = lang === 'fr' ? 'en' : 'fr';
+
+  return `<!doctype html>
+<html lang="${lang}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>${escText(headTitle)}</title>
+    <meta name="description" content="${escAttr(description)}" />
+    <meta name="author" content="${NAME}" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#22252c" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="${urls[lang]}" />
+    ${alternates(urls)}
+    <link rel="icon" href="${root}favicon.ico" sizes="48x48" />
+    <link rel="icon" href="${root}favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="${root}assets/img/apple-touch-icon.png" />
+    <link rel="manifest" href="${root}site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="${NAME}" />
+    <meta property="og:url" content="${urls[lang]}" />
+    <meta property="og:title" content="${escAttr(ogTitle)}" />
+    <meta property="og:description" content="${escAttr(description)}" />
+    <meta property="og:image" content="${image}" />
+    <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_US'}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="${root}css/style.css" />
+    ${jsonLd(graph)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">${escText(t('a11y.skip', lang))}</a>
+    <header class="case-page__head">
+      <div class="container case-page__bar">
+        <a class="brand" href="${home}">
+          <span class="brand__mark" aria-hidden="true">${BRAND_MARK}</span>
+          <span class="brand__text"><strong>Safidy H.</strong><small>${escText(l(profile.title, lang))}</small></span>
+        </a>
+        <div class="case-page__actions">
+          <a class="case-page__lang" href="${root}${urls[other].slice(SITE.length)}" hreflang="${other}" lang="${other}">${other.toUpperCase()}</a>
+          <a class="btn btn--primary" href="${home}#contact">${escText(t('hero.ctaContact', lang))}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container case-page__main">
+      <nav class="breadcrumb" aria-label="${escAttr(t('case.breadcrumb', lang))}">
+        <ol>
+          <li><a href="${home}">${escText(t('case.home', lang))}</a></li>
+          <li><a href="${home}#${parent.anchor}">${escText(parent.name)}</a></li>
+          <li aria-current="page">${escText(title)}</li>
+        </ol>
+      </nav>
+
+      ${article}
+
+      <section class="case-page__cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">${escText(ctaTitle)}</h2>
+        <p>${escText(t('case.ctaText', lang))}</p>
+        <div>
+          <a class="btn btn--primary" href="${home}#contact">${escText(t('hero.ctaContact', lang))}</a>
+          <a class="btn btn--ghost" href="${home}#work">${escText(t('case.all', lang))}</a>
+        </div>
+      </section>
+
+      ${more}
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>${escText(snap.text['footer-copy'])}</p>
+        <a href="${home}">${SITE.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>
+      </div>
+    </footer>
+  </body>
+</html>
+`;
+}
+
+/* ════════════════════ pages « étude de cas » ════════════════════ */
+function projectPage(p, lang, snap, date) {
+  const root = '../../';
+  const parent = { name: t('nav.work', lang), anchor: 'work' };
   const url = projectURL(p, lang);
   const title = l(p.title, lang);
   const summary = l(p.summary, lang);
@@ -275,23 +387,8 @@ function projectPage(p, lang, snap, date) {
     p.demoUrl && `<a class="btn btn--primary" href="${escAttr(p.demoUrl)}" target="_blank" rel="noopener noreferrer">${escText(t('work.demo', lang))}</a>`,
     p.codeUrl && `<a class="btn btn--ghost" href="${escAttr(p.codeUrl)}" target="_blank" rel="noopener noreferrer">${escText(t('work.code', lang))}</a>`,
   ].filter(Boolean);
-  const others = projects
-    .filter((x) => x.id !== p.id)
-    .map(
-      (x) =>
-        `<li><a href="${root}${projectPath(x, lang)}">${escText(l(x.title, lang))}<span>${escText([x.client, l(x.year, lang)].filter(Boolean).join(' · '))}</span></a></li>`,
-    )
-    .join('\n          ');
-
   const graph = [
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: t('case.home', lang), item: homeURL(lang) },
-        { '@type': 'ListItem', position: 2, name: t('nav.work', lang), item: `${homeURL(lang)}#work` },
-        { '@type': 'ListItem', position: 3, name: title, item: url },
-      ],
-    },
+    breadcrumb(lang, parent, title, url),
     {
       '@type': 'CreativeWork',
       '@id': `${url}#project`,
@@ -302,65 +399,13 @@ function projectPage(p, lang, snap, date) {
       inLanguage: lang,
       image,
       keywords: p.stack.join(', '),
-      creator: PERSON,
+      creator: AUTHOR,
       isPartOf: WEBSITE,
       dateModified: date,
     },
   ];
 
-  return `<!doctype html>
-<html lang="${lang}">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>${escText(`${title} — ${t('case.title', lang)} | ${NAME}`)}</title>
-    <meta name="description" content="${escAttr(description)}" />
-    <meta name="author" content="${NAME}" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#22252c" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="canonical" href="${url}" />
-    ${alternates({ fr: projectURL(p, 'fr'), en: projectURL(p, 'en') })}
-    <link rel="icon" href="${root}favicon.ico" sizes="48x48" />
-    <link rel="icon" href="${root}favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="${root}assets/img/apple-touch-icon.png" />
-    <link rel="manifest" href="${root}site.webmanifest" />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="${NAME}" />
-    <meta property="og:url" content="${url}" />
-    <meta property="og:title" content="${escAttr(`${title} — ${t('case.title', lang)}`)}" />
-    <meta property="og:description" content="${escAttr(description)}" />
-    <meta property="og:image" content="${image}" />
-    <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_US'}" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="${root}css/style.css" />
-    ${jsonLd(graph)}
-  </head>
-  <body>
-    <a class="skip-link" href="#main">${escText(t('a11y.skip', lang))}</a>
-    <header class="case-page__head">
-      <div class="container case-page__bar">
-        <a class="brand" href="${home}">
-          <span class="brand__mark" aria-hidden="true">${BRAND_MARK}</span>
-          <span class="brand__text"><strong>Safidy H.</strong><small>${escText(l(profile.title, lang))}</small></span>
-        </a>
-        <div class="case-page__actions">
-          <a class="case-page__lang" href="${root}${projectPath(p, other)}" hreflang="${other}" lang="${other}">${other.toUpperCase()}</a>
-          <a class="btn btn--primary" href="${home}#contact">${escText(t('hero.ctaContact', lang))}</a>
-        </div>
-      </div>
-    </header>
-
-    <main id="main" class="container case-page__main">
-      <nav class="breadcrumb" aria-label="${escAttr(t('case.breadcrumb', lang))}">
-        <ol>
-          <li><a href="${home}">${escText(t('case.home', lang))}</a></li>
-          <li><a href="${home}#work">${escText(t('nav.work', lang))}</a></li>
-          <li aria-current="page">${escText(title)}</li>
-        </ol>
-      </nav>
-
-      <article>
+  const article = `<article>
         <p class="modal__meta">${escText([p.client, l(p.year, lang), category].filter(Boolean).join(' · '))}</p>
         <h1 class="modal__title">${escText(title)}</h1>
         <p class="modal__summary">${escText(summary)}</p>
@@ -368,34 +413,79 @@ function projectPage(p, lang, snap, date) {
         <div class="case">
           ${blocks}
         </div>${links.length ? `\n        <div class="modal__links">${links.join('')}</div>` : ''}
+      </article>`;
+  const related = services.filter((s) => s.projects.includes(p.id));
+  const more = [
+    related.length && moreNav('services-title', t('case.services', lang), related.map((s) => serviceLink(s, lang))),
+    moreNav('more-title', t('case.more', lang), projects.filter((x) => x.id !== p.id).map((x) => projectLink(x, lang))),
+  ]
+    .filter(Boolean)
+    .join('\n\n      ');
+
+  return innerPage({
+    lang,
+    urls: { fr: projectURL(p, 'fr'), en: projectURL(p, 'en') },
+    title,
+    headTitle: `${title} — ${t('case.title', lang)} | ${NAME}`,
+    ogTitle: `${title} — ${t('case.title', lang)}`,
+    description,
+    image,
+    graph,
+    parent,
+    article,
+    ctaTitle: t('case.ctaTitle', lang),
+    more,
+    snap,
+  });
+}
+
+/* ════════════════════ pages de services ════════════════════ */
+function servicePage(s, lang, snap, date) {
+  const title = l(s.title, lang);
+  const url = serviceURL(s, lang);
+  const description = l(s.metaDescription, lang);
+  const parent = { name: t('nav.expertise', lang), anchor: 'expertise' };
+  const linked = s.projects.map((id) => {
+    const project = projects.find((p) => p.id === id);
+    if (!project) throw new Error(`Service « ${s.id} » : projet « ${id} » introuvable`);
+    return project;
+  });
+
+  const sections = s.sections
+    .map((x) => {
+      const body = x.list ? `<ul class="bullets">${l(x.list, lang).map((item) => `<li>${escText(item)}</li>`).join('')}</ul>` : `<p>${escText(l(x.text, lang))}</p>`;
+      return `<section class="case__block"><h2>${escText(l(x.title, lang))}</h2><div>${body}</div></section>`;
+    })
+    .join('\n          ');
+  const article = `<article>
+        <h1 class="modal__title">${escText(title)}</h1>
+        <p class="modal__summary">${escText(l(s.intro, lang))}</p>
+        <div class="case case--service">
+          ${sections}
+        </div>
       </article>
 
-      <section class="case-page__cta" aria-labelledby="cta-title">
-        <h2 id="cta-title">${escText(t('case.ctaTitle', lang))}</h2>
-        <p>${escText(t('case.ctaText', lang))}</p>
-        <div>
-          <a class="btn btn--primary" href="${home}#contact">${escText(t('hero.ctaContact', lang))}</a>
-          <a class="btn btn--ghost" href="${home}#work">${escText(t('case.all', lang))}</a>
-        </div>
-      </section>
+      ${moreNav('projects-title', t('service.projects', lang), linked.map((p) => projectLink(p, lang)))}`;
 
-      <nav class="case-page__more" aria-labelledby="more-title">
-        <h2 id="more-title">${escText(t('case.more', lang))}</h2>
-        <ul>
-          ${others}
-        </ul>
-      </nav>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer__inner">
-        <p>${escText(snap.text['footer-copy'])}</p>
-        <a href="${home}">${SITE.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>
-      </div>
-    </footer>
-  </body>
-</html>
-`;
+  return innerPage({
+    lang,
+    urls: { fr: serviceURL(s, 'fr'), en: serviceURL(s, 'en') },
+    title,
+    headTitle: `${l(s.metaTitle, lang)} | ${NAME}`,
+    ogTitle: l(s.metaTitle, lang),
+    description,
+    image: `${SITE}assets/img/og-image.jpg`,
+    graph: [
+      breadcrumb(lang, parent, title, url),
+      { '@type': 'WebPage', '@id': url, url, name: title, description, inLanguage: lang, isPartOf: WEBSITE, author: AUTHOR, mainEntity: { '@id': `${url}#service` }, dateModified: date },
+      { '@type': 'Service', '@id': `${url}#service`, name: title, description: l(s.intro, lang), url, provider: AUTHOR },
+    ],
+    parent,
+    article,
+    ctaTitle: t('service.ctaTitle', lang),
+    more: moreNav('more-title', t('service.more', lang), services.filter((x) => x.id !== s.id).map((x) => serviceLink(x, lang))),
+    snap,
+  });
 }
 
 /* ════════════════════ sitemap.xml ════════════════════ */
@@ -448,6 +538,13 @@ const groups = [
     },
     images: unique([profile.photo, ...projects.map((p) => p.image).filter(Boolean)]).map((src) => SITE + src),
   },
+  ...services.map((s) => ({
+    urls: { fr: serviceURL(s, 'fr'), en: serviceURL(s, 'en') },
+    lastmod: Object.fromEntries(
+      LANGS.map((lang) => [lang, writePage(`${servicePath(s, lang)}index.html`, (date) => servicePage(s, lang, snaps[lang], date))]),
+    ),
+    images: [],
+  })),
   ...projects.map((p) => ({
     urls: { fr: projectURL(p, 'fr'), en: projectURL(p, 'en') },
     lastmod: Object.fromEntries(
@@ -457,13 +554,17 @@ const groups = [
   })),
 ];
 
-// Pages d'études de cas retirées de data.js : on supprime leur dossier.
-for (const lang of LANGS) {
-  const dir = path.join(ROOT, seo.projects[lang]);
+// Pages d'études de cas ou de services retirées de data.js : on supprime leur dossier.
+const folders = [
+  ...LANGS.map((lang) => [seo.projects[lang], projects.map((p) => p.id)]),
+  [seo.services, services.flatMap((s) => LANGS.map((lang) => l(s.slug, lang)))],
+];
+for (const [folder, kept] of folders) {
+  const dir = path.join(ROOT, folder);
   for (const entry of fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }) : []) {
-    if (entry.isDirectory() && !projects.some((p) => p.id === entry.name)) {
+    if (entry.isDirectory() && !kept.includes(entry.name)) {
       fs.rmSync(path.join(dir, entry.name), { recursive: true });
-      written.push(`${seo.projects[lang]}/${entry.name}/ (supprimé)`);
+      written.push(`${folder}/${entry.name}/ (supprimé)`);
     }
   }
 }
