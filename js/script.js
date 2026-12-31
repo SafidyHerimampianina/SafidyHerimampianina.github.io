@@ -510,18 +510,21 @@ const Render = (() => {
       .join('');
   }
 
+  /** Compétences affichées sur le site : sans celles réservées au CV. */
+  const siteSkills = (c) => c.skills.filter((s) => !s.cvOnly);
+
   function renderSkillFilters() {
-    const total = skillCategories.reduce((n, c) => n + c.skills.length, 0);
+    const total = skillCategories.reduce((n, c) => n + siteSkills(c).length, 0);
     const btn = (id, label, count) =>
       `<button type="button" data-skill-filter="${id}" aria-pressed="${state.skillFilter === id}">${esc(label)}<sup>${count}</sup></button>`;
     $('#skill-filters').innerHTML =
-      btn('all', t('expertise.all'), total) + skillCategories.map((c) => btn(c.id, l(c.label), c.skills.length)).join('');
+      btn('all', t('expertise.all'), total) + skillCategories.map((c) => btn(c.id, l(c.label), siteSkills(c).length)).join('');
   }
 
   function renderSkills() {
     const list = skillCategories
       .filter((c) => state.skillFilter === 'all' || c.id === state.skillFilter)
-      .flatMap((c) => c.skills);
+      .flatMap(siteSkills);
     $('#skills-grid').innerHTML = list
       .map((s, i) => {
         const name = l(s.name);

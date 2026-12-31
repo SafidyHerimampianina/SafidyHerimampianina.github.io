@@ -108,7 +108,7 @@ const expertise = [
   },
 ];
 
-/** Compétences par catégorie (grille filtrable). `icon` = slug Simple Icons (optionnel). */
+/** Compétences par catégorie (grille filtrable). `icon` = slug Simple Icons (optionnel). `cvOnly` : dans le CV, pas sur le site. */
 const skillCategories = [
   {
     id: 'backend',
@@ -118,9 +118,9 @@ const skillCategories = [
       { name: 'Spring Boot', icon: 'springboot' },
       { name: 'Spring MVC', icon: 'spring' },
       { name: 'JEE', icon: 'openjdk' },
-      { name: 'PHP', icon: 'php' },
-      { name: 'Symfony', icon: 'symfony' },
-      { name: 'CodeIgniter', icon: 'codeigniter' },
+      { name: 'PHP', icon: 'php', cvOnly: true },
+      { name: 'Symfony', icon: 'symfony', cvOnly: true },
+      { name: 'CodeIgniter', icon: 'codeigniter', cvOnly: true },
       { name: 'C#' },
       { name: '.NET Core API', icon: 'dotnet' },
       { name: 'Node.js', icon: 'nodedotjs' },
@@ -224,23 +224,16 @@ const strengths = [
   {
     name: 'React & JavaScript',
     icon: 'react',
-    years: 2,
+    years: 3,
     match: ['React', 'JavaScript', 'jQuery', 'TypeScript'],
     text: { fr: 'Interfaces web rapides et responsives', en: 'Fast, responsive web interfaces' },
   },
   {
     name: 'DevOps & CI/CD',
     icon: 'docker',
-    years: 1,
+    years: 2,
     match: ['Docker', 'CI/CD', 'Jenkins', 'Azure DevOps', 'GitHub Actions', 'GitLab CI'],
     text: { fr: 'Pipelines automatisés, conteneurs et Azure DevOps', en: 'Automated pipelines, containers and Azure DevOps' },
-  },
-  {
-    name: 'PHP',
-    icon: 'php',
-    years: 1,
-    match: ['PHP', 'Symfony'],
-    text: { fr: 'Sites e-commerce et outils de gestion', en: 'E-commerce sites and management tools' },
   },
 ];
 
