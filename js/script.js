@@ -76,6 +76,7 @@ const Utils = (() => {
     message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
     chart: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/>',
+    ticket: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 11v2M13 17v2"/>',
     shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
@@ -540,10 +541,15 @@ const Render = (() => {
   }
 
   /* ---------- Réalisations ---------- */
-  /** Visuel d'un projet : sa capture ou, à défaut, une vignette en texte (icône, nom, technologies). */
+  /** Vignette en texte d'un projet : icône, nom, technologies. */
+  function coverHTML(p) {
+    return `<div class="shot shot--text">${icon(p.cover?.icon ?? 'code', 44)}${(p.cover?.labels ?? [l(p.title)]).map((x) => `<span>${esc(x)}</span>`).join('')}<small>${esc(p.stack.slice(0, 3).join(' · '))}</small></div>`;
+  }
+
+  /** Visuel d'une étude de cas : la capture du projet ou, à défaut, sa vignette en texte. */
   function mockHTML(p) {
     if (p.image) return `<div class="shot"><img src="${esc(p.image)}" alt="${esc(l(p.title))}" loading="lazy" decoding="async" /></div>`;
-    return `<div class="shot shot--text">${icon(p.cover?.icon ?? 'code', 44)}${(p.cover?.labels ?? [l(p.title)]).map((x) => `<span>${esc(x)}</span>`).join('')}<small>${esc(p.stack.slice(0, 3).join(' · '))}</small></div>`;
+    return coverHTML(p);
   }
 
   function renderProjectFilters() {
@@ -565,7 +571,7 @@ const Render = (() => {
       .map(
         (p, i) => `
         <li class="project" style="--i:${i % FIRST_PROJECTS}"${i >= limit ? ' hidden' : ''}>
-          ${mockHTML(p)}
+          ${coverHTML(p)}
           <div class="project__caption">
             <h3 class="project__title"><a href="${projectHref(p)}" data-project="${p.id}" aria-haspopup="dialog">${esc(l(p.title))}</a></h3>
             <p class="project__meta">${esc([categoryLabel(p.category), p.client].filter(Boolean).join(' · '))}</p>
