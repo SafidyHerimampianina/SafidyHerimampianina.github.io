@@ -75,6 +75,7 @@ const Utils = (() => {
       '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
     message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/>',
     shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
@@ -537,10 +538,10 @@ const Render = (() => {
   }
 
   /* ---------- Réalisations ---------- */
-  /** Visuel d'un projet : sa capture ou, à défaut, une vignette avec les noms de domaine. */
+  /** Visuel d'un projet : sa capture ou, à défaut, une vignette en texte (icône, nom, technologies). */
   function mockHTML(p) {
     if (p.image) return `<div class="shot"><img src="${esc(p.image)}" alt="${esc(l(p.title))}" loading="lazy" decoding="async" /></div>`;
-    return `<div class="shot shot--text">${icon('cart', 40)}${(p.cover?.labels ?? [l(p.title)]).map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
+    return `<div class="shot shot--text">${icon(p.cover?.icon ?? 'code', 44)}${(p.cover?.labels ?? [l(p.title)]).map((x) => `<span>${esc(x)}</span>`).join('')}<small>${esc(p.stack.slice(0, 3).join(' · '))}</small></div>`;
   }
 
   function renderProjectFilters() {
@@ -566,7 +567,6 @@ const Render = (() => {
           <div class="project__caption">
             <h3 class="project__title"><a href="${projectHref(p)}" data-project="${p.id}" aria-haspopup="dialog">${esc(l(p.title))}</a></h3>
             <p class="project__meta">${esc([categoryLabel(p.category), p.client].filter(Boolean).join(' · '))}</p>
-            ${p.mockup ? `<p class="project__mockup">${esc(t('work.mockup'))}</p>` : ''}
           </div>
         </li>`,
       )
@@ -620,7 +620,7 @@ const Render = (() => {
     ].filter(Boolean);
     return `
       <button type="button" class="modal__close" data-close aria-label="${esc(t('a11y.close'))}">${icon('x', 18)}</button>
-      <div class="modal__cover${p.image ? ' modal__cover--photo' : ''}">${mockHTML(p)}</div>${p.mockup ? `<p class="mockup-note">${esc(t('work.mockup'))}</p>` : ''}
+      ${p.image ? `<div class="modal__cover">${mockHTML(p)}</div>` : ''}
       <div class="modal__body">
         <p class="modal__meta">${esc([p.client, l(p.year)].filter(Boolean).join(' · '))}</p>
         <h2 class="modal__title" id="modal-title">${esc(l(p.title))}</h2>

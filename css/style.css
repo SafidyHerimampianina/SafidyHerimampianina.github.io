@@ -1023,13 +1023,29 @@ html:not(.js) .preloader,
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--panel);
+  padding: 20px;
+  background: radial-gradient(circle at 50% 38%, #3d4553, var(--panel) 70%);
   color: #fff;
   font-weight: 600;
-  font-size: clamp(17px, 2vw, 23px);
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.3;
+  text-align: center;
 }
 .shot--text .icon {
+  margin-bottom: 10px;
   color: var(--teal);
+}
+.shot--text small {
+  font-weight: 400;
+  font-size: 15px;
+  color: #d5dae1;
+}
+/* Place pour la légende, posée en bas de la vignette */
+.project .shot--text {
+  padding-bottom: 130px;
+}
+.result__photo .icon {
+  margin: 0;
 }
 /* Légende blanche qui monte au survol ; toujours visible sur écran tactile */
 .project__caption {
@@ -1073,11 +1089,6 @@ html:not(.js) .preloader,
   line-height: 1.5;
   color: #047a69;
 }
-.project__mockup {
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: #59616c;
-}
 .work__more {
   margin-top: 56px;
 }
@@ -1103,7 +1114,7 @@ html:not(.js) .preloader,
   overflow: hidden;
   border-radius: 50%;
 }
-.result__photo .shot--text span {
+.result__photo .shot--text :is(span, small) {
   display: none;
 }
 .result__client {
@@ -1675,13 +1686,7 @@ a.method__value:hover {
     opacity: 0;
   }
 }
-.modal__cover {
-  height: 220px;
-}
-.modal__cover--photo {
-  height: auto;
-}
-.modal__cover--photo img {
+.modal__cover img {
   height: auto;
 }
 .modal__close {
@@ -1703,10 +1708,9 @@ a.method__value:hover {
 .modal__body {
   padding: clamp(24px, 5vw, 48px);
 }
-.mockup-note {
-  padding: 10px clamp(24px, 5vw, 48px) 0;
-  font-size: 13.5px;
-  color: var(--muted);
+/* Sans capture : le texte commence sous le bouton de fermeture */
+.modal__close + .modal__body {
+  padding-top: 72px;
 }
 .modal__meta {
   color: var(--muted);
@@ -1822,9 +1826,6 @@ a.method__value:hover {
 }
 .case-page__cover {
   margin-top: 28px;
-}
-.case-page__main .mockup-note {
-  padding-inline: 0;
 }
 .case-page__cta {
   margin-top: 64px;
@@ -2099,6 +2100,9 @@ kbd {
   .project .shot {
     aspect-ratio: 16 / 10;
     height: auto;
+  }
+  .project .shot--text {
+    padding-bottom: 20px;
   }
   .project__caption {
     position: static;
