@@ -7,4 +7,5 @@ dans `js/data.js`, champ `image` du projet :
 { id: 'omapi', image: 'assets/img/projects/omapi.webp', /* … */ }
 ```
 
-Sans `image`, une maquette CSS (dégradé + fenêtre de navigateur) est générée.
+Sans `image`, une vignette avec les noms `cover.labels` s'affiche. Pour une image qui n'est pas une vraie capture,
+ajoutez `mockup: true` : la mention « Maquette illustrative » apparaît sur le site.

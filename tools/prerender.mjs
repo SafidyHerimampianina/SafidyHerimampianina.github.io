@@ -45,28 +45,11 @@ function replaceOnce(html, re, replacement, label) {
 /* ════════════════════ rendu par Chrome ════════════════════ */
 /** Conteneurs remplis par js/script.js (innerHTML) et textes simples (textContent). */
 const CAPTURE_HTML = [
-  'nav-links',
-  'clients',
-  'expertise-cards',
-  'delivery-intro',
-  'pipeline',
-  'delivery-benefits',
-  'about-meta',
-  'stats',
-  'skill-filters',
-  'skills-grid',
-  'levels',
-  'featured',
-  'project-filters',
-  'projects',
-  'process-steps',
-  'experience-list',
-  'education-list',
-  'awards',
-  'faq-list',
-  'contact-info',
+  'nav-socials', 'menu-links', 'about-meta', 'interests', 'stats', 'education-list', 'experience-list', 'levels',
+  'skill-filters', 'skills-grid', 'expertise-cards', 'project-filters', 'projects', 'clients', 'process-steps',
+  'delivery-intro', 'pipeline', 'delivery-benefits', 'faq-list', 'contact-info', 'footer-socials',
 ];
-const CAPTURE_TEXT = ['brand-role', 'hero-line', 'roles-sr', 'portrait-role', 'about-heading', 'about-text', 'footer-copy'];
+const CAPTURE_TEXT = ['hero-line', 'about-heading', 'about-text', 'footer-copy'];
 
 /**
  * Ouvre la page dans Chrome sans fenêtre (profil temporaire neuf à chaque fois) et récupère le contenu
@@ -262,7 +245,6 @@ function homePage(source, lang, snap, date) {
 }
 
 /* ════════════════════ pages « étude de cas » ════════════════════ */
-const FONTS = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Roboto+Mono:wght@400;500&amp;display=swap';
 const BRAND_MARK =
   '<svg viewBox="57 40 96.5 109" width="18" height="20"><path fill="currentColor" d="M143 42V67.5H90.5C86.2 67.5 84.6 72.3 86.8 75.8L116.5 108H96C72 108 59 96 59 79V71C59 54 69 42 85 42ZM100.5 79.5H118C138 79.5 151.5 91 151.5 107V121C151.5 136 140 147 124 147H60V121H120C124.6 121 127.5 117.4 127 113.6Z" /></svg>';
 
@@ -335,7 +317,7 @@ function projectPage(p, lang, snap, date) {
     <meta name="description" content="${escAttr(description)}" />
     <meta name="author" content="${NAME}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#14161a" />
+    <meta name="theme-color" content="#22252c" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="${url}" />
     ${alternates({ fr: projectURL(p, 'fr'), en: projectURL(p, 'en') })}
@@ -351,10 +333,6 @@ function projectPage(p, lang, snap, date) {
     <meta property="og:image" content="${image}" />
     <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_US'}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="${FONTS}" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="${FONTS}" /></noscript>
     <link rel="stylesheet" href="${root}css/style.css" />
     ${jsonLd(graph)}
   </head>
@@ -386,7 +364,7 @@ function projectPage(p, lang, snap, date) {
         <p class="modal__meta">${escText([p.client, l(p.year, lang), category].filter(Boolean).join(' · '))}</p>
         <h1 class="modal__title">${escText(title)}</h1>
         <p class="modal__summary">${escText(summary)}</p>
-        <div class="modal__cover case-page__cover${p.image ? ' modal__cover--photo' : ''}">${cover}</div>
+        <div class="modal__cover case-page__cover${p.image ? ' modal__cover--photo' : ''}">${cover}</div>${p.mockup ? `\n        <p class="mockup-note">${escText(t('work.mockup', lang))}</p>` : ''}
         <div class="case">
           ${blocks}
         </div>${links.length ? `\n        <div class="modal__links">${links.join('')}</div>` : ''}
@@ -402,7 +380,7 @@ function projectPage(p, lang, snap, date) {
       </section>
 
       <nav class="case-page__more" aria-labelledby="more-title">
-        <h2 class="eyebrow" id="more-title">${escText(t('case.more', lang))}</h2>
+        <h2 id="more-title">${escText(t('case.more', lang))}</h2>
         <ul>
           ${others}
         </ul>
