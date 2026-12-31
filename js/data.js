@@ -75,6 +75,7 @@ const stats = [
 const expertise = [
   {
     icon: 'briefcase',
+    service: 'business', // page de services liée (voir `services`)
     title: { fr: 'Applications métier', en: 'Business applications' },
     subtitle: { fr: 'sur mesure et sécurisées', en: 'custom-built and secure' },
     text: {
@@ -85,6 +86,7 @@ const expertise = [
   },
   {
     icon: 'cart',
+    service: 'ecommerce', // page de services liée (voir `services`)
     title: { fr: 'Sites & e-commerce', en: 'Websites & e-commerce' },
     subtitle: { fr: 'rapides, même sur mobile', en: 'fast, even on mobile' },
     text: {
@@ -95,6 +97,7 @@ const expertise = [
   },
   {
     icon: 'rocket',
+    service: 'devops',
     title: { fr: 'Mise en ligne & suivi', en: 'Launch & support' },
     subtitle: { fr: 'automatisés, sans coupure', en: 'automated, no downtime' },
     text: {
@@ -914,6 +917,255 @@ const faq = [
   },
 ];
 
+/* ───────────────── Pages de services ───────────────── */
+/**
+ * Une page par service et par langue : services/<slug>/ (générées par `node tools/prerender.mjs`).
+ * Chaque page répond à un besoin différent et s'appuie sur des projets réels (`projects` = ids des études de cas).
+ * N'ajoutez une page que si vous avez une expérience concrète à y raconter : Google pénalise les pages
+ * presque identiques créées pour viser des mots-clés.
+ * Dans `sections` : `text` = paragraphe, `list` = liste à puces.
+ */
+const services = [
+  {
+    id: 'java',
+    slug: { fr: 'developpeur-java-spring-boot', en: 'java-spring-boot-developer' },
+    title: { fr: 'Développeur Java / Spring Boot et React', en: 'Java / Spring Boot and React developer' },
+    metaTitle: { fr: 'Développeur Java Spring Boot et React freelance', en: 'Freelance Java Spring Boot and React Developer' },
+    metaDescription: {
+      fr: 'Développeur Java / Spring Boot et React à distance depuis Madagascar : API REST, reprise d’applications JEE, bases SQL. Mission freelance ou poste.',
+      en: 'Remote Java / Spring Boot and React developer based in Madagascar: REST APIs, existing JEE applications, SQL databases. Freelance or permanent.',
+    },
+    intro: {
+      fr: 'Votre équipe a besoin de renfort sur une application Java ? Je travaille avec Java depuis 2020, du back-end aux écrans React ou JSP, et je rejoins votre équipe à distance, en mission freelance ou sur un poste.',
+      en: 'Does your team need help on a Java application? I have worked with Java since 2020, from the back-end to React or JSP screens, and I can join your team remotely, as a freelancer or in a permanent role.',
+    },
+    sections: [
+      {
+        title: { fr: 'Ce que je prends en charge', en: 'What I can take on' },
+        list: {
+          fr: [
+            'API REST sécurisées avec Spring Boot et gestion des transactions',
+            'Interfaces web en React ou en JSP',
+            'Modélisation et optimisation de bases MySQL, PostgreSQL et Oracle',
+            'Tests unitaires, fonctionnels et d’intégration',
+            'Environnements Docker et pipelines GitHub Actions ou GitLab CI',
+            'Corrections et évolutions d’applications déjà en production',
+          ],
+          en: [
+            'Secure REST APIs with Spring Boot, including transaction management',
+            'Web interfaces in React or JSP',
+            'Data modelling and query tuning on MySQL, PostgreSQL and Oracle',
+            'Unit, functional and integration tests',
+            'Docker environments and GitHub Actions or GitLab CI pipelines',
+            'Fixes and new features on applications already in production',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Reprendre une application JEE existante', en: 'Taking over an existing JEE application' },
+        text: {
+          fr: 'Beaucoup d’applications d’entreprise tournent encore en JEE et JSP. C’est le cas de Ketrika.com, dont je suis le mainteneur depuis 2024 : j’ai refait l’interface, ajouté des API REST et participé à la billetterie avec choix des places en temps réel, sur la base technique en place.',
+          en: 'Many business applications still run on JEE and JSP. Ketrika.com is one of them. I have maintained it since 2024: I redesigned the interface, added REST APIs and worked on ticketing with real-time seat selection, on the existing technical base.',
+        },
+      },
+      {
+        title: { fr: 'Un code qui se réutilise', en: 'Code that can be reused' },
+        text: {
+          fr: 'Pour le back-office de l’OMAPI, en React et Spring, les dossiers se ressemblaient sans être identiques. J’ai conçu des écrans de saisie, de liste et de modification pilotés par la configuration. Un nouveau type de dossier réutilise ce qui existe au lieu de demander un écran entier.',
+          en: 'For the OMAPI back-office, built with React and Spring, filings were similar but never identical. I designed entry, list and edit screens driven by configuration. A new filing type reuses what exists instead of needing a whole new screen.',
+        },
+      },
+      {
+        title: { fr: 'Travailler avec votre équipe à distance', en: 'Working with your team remotely' },
+        text: {
+          fr: 'Je suis à Antananarivo, à GMT+3 : une heure de plus que Paris en été, deux en hiver. J’échange en français à l’oral comme à l’écrit. En anglais, je préfère l’écrit, car je débute à l’oral.',
+          en: 'I am in Antananarivo, on GMT+3: one hour ahead of Paris in summer, two in winter. I speak and write French fluently. In English I prefer to communicate in writing, as I am a beginner when speaking.',
+        },
+      },
+    ],
+    projects: ['omapi', 'ketrika', 'async'],
+  },
+  {
+    id: 'business',
+    slug: { fr: 'application-metier-sur-mesure', en: 'custom-business-software' },
+    title: { fr: 'Application métier et ERP sur mesure', en: 'Custom business software and ERP' },
+    metaTitle: { fr: 'Application métier et ERP sur mesure à Madagascar', en: 'Custom Business Software and ERP Development' },
+    metaDescription: {
+      fr: 'Ventes, stock, caisse, comptabilité, dossiers : je développe votre application métier sur mesure, à Madagascar ou à distance. Exemples de projets réels.',
+      en: 'Sales, inventory, cash desk, accounting, case files: I build custom business software for companies, remotely from Madagascar. Real project examples.',
+    },
+    intro: {
+      fr: 'Je développe des applications web pour gérer les ventes, les achats, le stock, la caisse ou les dossiers d’une organisation. Vous avez un seul interlocuteur, du premier appel à la maintenance.',
+      en: 'I build web applications to manage an organisation’s sales, purchasing, inventory, cash desk or case files. You have one point of contact, from the first call to maintenance.',
+    },
+    sections: [
+      {
+        title: { fr: 'Dans quels cas une application sur mesure est utile', en: 'When custom software is worth it' },
+        list: {
+          fr: [
+            'Le stock est suivi à la main et des commandes sont oubliées. PO-BOT envoie la commande au fournisseur dès qu’un produit atteint son minimum.',
+            'Les chiffres sont dispersés et longs à extraire. Des tableaux de bord reliés à la base donnent les ventes et les stocks à jour.',
+            'Vos dossiers ont des formes différentes selon leur type. Le back-office de l’OMAPI gère marques, brevets et dessins industriels dans une même interface.',
+            'Chaque service a son propre outil. L’ERP ASYNC réunit ventes, achats, stock, caisse et comptabilité.',
+          ],
+          en: [
+            'Stock is tracked by hand and orders get missed. PO-BOT emails the supplier as soon as a product reaches its minimum.',
+            'Figures are scattered and slow to export. Dashboards connected to the database show current sales and inventory.',
+            'Your files differ from one type to the next. The OMAPI back-office handles trademarks, patents and designs in a single interface.',
+            'Each department has its own tool. The ASYNC ERP brings sales, purchasing, inventory, cash desk and accounting together.',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Ce que l’application peut contenir', en: 'What the application can include' },
+        list: {
+          fr: [
+            'Saisie et suivi des ventes, des achats et du stock',
+            'Caisse, comptabilité, clients et fournisseurs',
+            'Documents et archives',
+            'Tableau de bord, rapports et historique',
+            'Emails automatiques, par exemple aux fournisseurs',
+          ],
+          en: [
+            'Sales, purchasing and inventory records',
+            'Cash desk, accounting, customers and suppliers',
+            'Documents and archives',
+            'Dashboard, reports and history',
+            'Automatic emails, for example to suppliers',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Comment se déroule le projet', en: 'How the project runs' },
+        text: {
+          fr: 'Nous commençons par un appel sur vos objectifs, vos utilisateurs et vos contraintes. Je développe ensuite par étapes, avec des démos régulières pour que vous validiez chaque avancée. Après la mise en ligne, j’accompagne la prise en main par vos équipes et je continue la maintenance.',
+          en: 'We start with a call about your goals, your users and your constraints. I then build in stages, with regular demos so you can approve each step. After launch, I help your teams get started and carry on with maintenance.',
+        },
+      },
+      {
+        title: { fr: 'Combien coûte une application métier ?', en: 'How much does custom software cost?' },
+        text: {
+          fr: 'Le prix dépend du nombre d’écrans, des règles de gestion et des données à reprendre. Après le premier appel, je vous envoie une proposition avec la solution, le planning et le budget détaillé. Commencer par le module le plus utile permet de limiter la dépense de départ.',
+          en: 'The price depends on the number of screens, the business rules and the data to migrate. After the first call, I send you a proposal with the solution, the timeline and a detailed budget. Starting with the most useful module keeps the initial cost down.',
+        },
+      },
+    ],
+    projects: ['async', 'omapi', 'stock', 'reporting'],
+  },
+  {
+    id: 'ecommerce',
+    slug: { fr: 'site-e-commerce', en: 'ecommerce-website-development' },
+    title: { fr: 'Création et refonte de site e-commerce', en: 'E-commerce website development and redesign' },
+    metaTitle: { fr: 'Création et refonte de site e-commerce à Madagascar', en: 'E-commerce Website Development and Redesign' },
+    metaDescription: {
+      fr: 'Boutique en ligne, refonte, billetterie : je crée et fais évoluer des sites e-commerce à Madagascar et à distance. Supermarche.mg, Ketrika.com, Inother.',
+      en: 'Online stores, redesigns and ticketing: I build and improve e-commerce sites, remotely from Madagascar. Supermarche.mg, Ketrika.com, Inother.',
+    },
+    intro: {
+      fr: 'Je crée des boutiques en ligne et je reprends des sites déjà en activité. J’ai travaillé sur un supermarché en ligne, une plateforme de recharge mobile, une billetterie et une boutique de produits alimentaires.',
+      en: 'I build online stores and take over sites that are already trading. I have worked on an online supermarket, a mobile top-up platform, a ticketing service and a food store.',
+    },
+    sections: [
+      {
+        title: { fr: 'Ce que je peux faire pour votre boutique', en: 'What I can do for your store' },
+        list: {
+          fr: [
+            'Créer la boutique, de la base de données à la mise en ligne',
+            'Refaire l’interface et simplifier la navigation, sur ordinateur et sur mobile',
+            'Accélérer les pages et les requêtes à la base de données',
+            'Ajouter des fonctionnalités à un site WordPress, PHP, Symfony ou Java',
+          ],
+          en: [
+            'Build the store, from the database to launch',
+            'Redesign the interface and simplify navigation, on desktop and mobile',
+            'Speed up pages and database queries',
+            'Add features to a WordPress, PHP, Symfony or Java site',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Améliorer un site sans arrêter les ventes', en: 'Improving a site while it keeps selling' },
+        text: {
+          fr: 'En 2021 et 2022, j’ai fait évoluer supermarche.mg et express.mg en freelance. Les deux sites vendaient pendant les travaux : j’ai optimisé les pages et les requêtes MySQL, ajouté des fonctionnalités et géré les mises en production avec Jenkins.',
+          en: 'In 2021 and 2022, I worked on supermarche.mg and express.mg as a freelancer. Both sites were selling throughout: I optimised pages and MySQL queries, added features and handled releases with Jenkins.',
+        },
+      },
+      {
+        title: { fr: 'Vendre des billets avec un plan de salle', en: 'Selling tickets with a seating plan' },
+        text: {
+          fr: 'Sur Ketrika.com, le client choisit sa place sur un plan interactif. La disponibilité est suivie en temps réel côté serveur. Le même principe convient à un spectacle, une conférence ou tout lieu avec des places numérotées.',
+          en: 'On Ketrika.com, customers pick their seat on an interactive plan. The server tracks availability in real time. The same approach suits a show, a conference or any venue with numbered seats.',
+        },
+      },
+      {
+        title: { fr: 'Relier la boutique au stock', en: 'Connecting the store to your stock' },
+        text: {
+          fr: 'Une boutique dépend aussi de son réapprovisionnement. Pour Supermarche.mg, j’ai développé un robot qui envoie un email de commande au fournisseur quand un produit atteint son stock minimum, avec un historique par fournisseur.',
+          en: 'A store also depends on restocking. For Supermarche.mg, I built a bot that emails a purchase order to the supplier when a product reaches its minimum stock, with a history for each supplier.',
+        },
+      },
+    ],
+    projects: ['ketrika', 'supermarche', 'inother', 'stock'],
+  },
+  {
+    id: 'devops',
+    slug: { fr: 'ci-cd-azure-devops', en: 'azure-devops-ci-cd-consultant' },
+    title: { fr: 'Automatisation CI/CD et Azure DevOps', en: 'CI/CD automation and Azure DevOps' },
+    metaTitle: { fr: 'Consultant CI/CD et Azure DevOps à distance', en: 'Remote CI/CD and Azure DevOps Consultant' },
+    metaDescription: {
+      fr: 'Pipelines Azure DevOps, GitHub Actions, GitLab CI ou Jenkins, Docker et Azure Functions : j’automatise vos mises en production à distance.',
+      en: 'Azure DevOps, GitHub Actions, GitLab CI or Jenkins pipelines, Docker and Azure Functions: I automate your releases, working remotely.',
+    },
+    intro: {
+      fr: 'Si chaque mise en production demande une suite d’étapes manuelles, je peux les automatiser. Je l’ai fait pendant un an, à distance, pour SAFRAM, une entreprise française qui travaille sur Azure.',
+      en: 'If every release takes a series of manual steps, I can automate them. I did this remotely for a year for SAFRAM, a French company that runs on Azure.',
+    },
+    sections: [
+      {
+        title: { fr: 'Ce que je mets en place', en: 'What I set up' },
+        list: {
+          fr: [
+            'Pipelines avec Azure DevOps, GitHub Actions, GitLab CI ou Jenkins',
+            'Tests lancés automatiquement à chaque modification',
+            'Environnements de test et de production avec Docker',
+            'Retour à la version précédente en cas de problème',
+            'Surveillance de la disponibilité et des performances',
+          ],
+          en: [
+            'Pipelines with Azure DevOps, GitHub Actions, GitLab CI or Jenkins',
+            'Tests that run automatically on every change',
+            'Test and production environments with Docker',
+            'A way back to the previous version if something goes wrong',
+            'Availability and performance monitoring',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Exemple : un an sur Azure pour SAFRAM', en: 'Example: a year on Azure for SAFRAM' },
+        text: {
+          fr: 'De mai 2022 à avril 2023, j’ai mis en place et géré les pipelines Azure DevOps de l’entreprise. J’ai aussi surveillé ses services Azure. Toute la mission s’est faite en télétravail.',
+          en: 'From May 2022 to April 2023, I set up and managed the company’s Azure DevOps pipelines. I also monitored its Azure services. The whole contract was remote.',
+        },
+      },
+      {
+        title: { fr: 'Automatiser aussi les tâches métier', en: 'Automating business tasks too' },
+        text: {
+          fr: 'Une Azure Function est un petit programme qui se déclenche seul, à une heure donnée ou après un événement. Pour SAFRAM, j’en ai écrit en .NET / C# afin de remplacer des traitements encore manuels.',
+          en: 'An Azure Function is a small program that runs on its own, at a set time or after an event. For SAFRAM, I wrote several in .NET / C# to replace work that was still done by hand.',
+        },
+      },
+      {
+        title: { fr: 'Par où commencer', en: 'Where to start' },
+        text: {
+          fr: 'Décrivez-moi comment se passe une mise en production aujourd’hui : qui la fait, avec quels outils, et ce qui bloque. Je vous propose ensuite les étapes à automatiser en premier.',
+          en: 'Tell me how a release works today: who does it, with which tools, and what gets in the way. I will then suggest which steps to automate first.',
+        },
+      },
+    ],
+    projects: ['safram', 'supermarche'],
+  },
+];
+
 /* ───────────────── Référencement ───────────────── */
 /**
  * Adresses des pages et informations des données structurées (schema.org).
@@ -924,6 +1176,8 @@ const seo = {
   home: { fr: '', en: 'en.html' },
   // Dossier des pages « étude de cas » : projets/<id>/ en français, projects/<id>/ en anglais.
   projects: { fr: 'projets', en: 'projects' },
+  // Dossier des pages de services ; le nom de chaque page est son `slug`, propre à chaque langue.
+  services: 'services',
   // Nom du site dans les résultats Google (à la place de « GitHub ») : name = prénom + nom, puis variantes.
   siteAlternateNames: ['Safidy H.', 'Safidy Herimampianina — Portfolio'],
   sameAs: ['https://www.linkedin.com/in/safidy-herimampianina-0170321a4/', 'https://github.com/SafidyHerimampianina'],
@@ -983,9 +1237,9 @@ const EMAILJS = {
  */
 const UI_STRINGS = {
   fr: {
-    'meta.title': 'Développeur Full Stack en full remote à Madagascar · Java / Spring Boot | Safidy Herimampianina',
+    'meta.title': 'Safidy Herimampianina – Développeur Full Stack à Madagascar',
     'meta.description':
-      'Développeur Full Stack senior en full remote depuis Madagascar : Java / Spring Boot. 6+ ans d’expérience. Freelance ou poste à distance.',
+      'Développeur full stack freelance à Antananarivo, Madagascar : Java / Spring Boot, React, PHP, .NET. Plus de 6 ans d’expérience. Mission ou poste à distance.',
     'meta.imageAlt': 'Safidy Herimampianina, développeur Full Stack senior en full remote depuis Madagascar',
     'a11y.skip': 'Aller au contenu',
     'a11y.menu': 'Ouvrir le menu',
@@ -1029,6 +1283,10 @@ const UI_STRINGS = {
     'expertise.title': 'Services de développement Full Stack',
     'expertise.intro':
       'Entreprises : je livre des applications qui font gagner du temps à vos équipes. Équipes tech : je rejoins votre stack Java / Spring Boot, en full remote.',
+    'expertise.team': 'Vous cherchez un renfort technique ?',
+    'service.projects': 'Projets liés',
+    'service.more': 'Autres services',
+    'service.ctaTitle': 'Un besoin de ce type ?',
     'expertise.levels': 'Points forts',
     'expertise.levelsHint': 'Prouvés sur des projets réels',
     'expertise.years': 'ans',
@@ -1061,6 +1319,7 @@ const UI_STRINGS = {
     'case.breadcrumb': 'Fil d’Ariane',
     'case.ctaTitle': 'Un projet similaire ?',
     'case.ctaText': 'Je conçois, développe et mets en ligne des applications web Full Stack, en full remote depuis Madagascar. Parlons de votre besoin.',
+    'case.services': 'Services liés',
     'case.all': 'Toutes les réalisations',
     'case.more': 'Autres réalisations',
     'cv.title': 'CV',
@@ -1126,9 +1385,9 @@ const UI_STRINGS = {
     'palette.hint': '↑↓ naviguer · ↵ valider · esc fermer',
   },
   en: {
-    'meta.title': 'Remote Full Stack Developer in Madagascar · Java / Spring Boot | Safidy Herimampianina',
+    'meta.title': 'Safidy Herimampianina – Full Stack Developer in Madagascar',
     'meta.description':
-      'Senior Full Stack developer working fully remote from Madagascar: Java / Spring Boot. 6+ years of experience. Freelance or remote position.',
+      'Freelance full stack developer in Antananarivo, Madagascar: Java / Spring Boot, React, PHP, .NET. 6+ years of experience. Remote contracts or positions.',
     'meta.imageAlt': 'Safidy Herimampianina, senior Full Stack developer working fully remote from Madagascar',
     'a11y.skip': 'Skip to content',
     'a11y.menu': 'Open menu',
@@ -1172,6 +1431,10 @@ const UI_STRINGS = {
     'expertise.title': 'Full Stack development services',
     'expertise.intro':
       'Businesses: I deliver applications that save your teams time. Tech teams: I join your Java / Spring Boot stack, fully remote.',
+    'expertise.team': 'Need another developer on your team?',
+    'service.projects': 'Related projects',
+    'service.more': 'Other services',
+    'service.ctaTitle': 'Need something like this?',
     'expertise.levels': 'Core strengths',
     'expertise.levelsHint': 'Proven on real projects',
     'expertise.years': 'yrs',
@@ -1204,6 +1467,7 @@ const UI_STRINGS = {
     'case.breadcrumb': 'Breadcrumb',
     'case.ctaTitle': 'A similar project?',
     'case.ctaText': 'I design, build and launch Full Stack web applications, working fully remote from Madagascar. Let’s talk about what you need.',
+    'case.services': 'Related services',
     'case.all': 'All projects',
     'case.more': 'More projects',
     'cv.title': 'Resume',
