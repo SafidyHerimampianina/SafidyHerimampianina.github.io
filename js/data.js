@@ -17,8 +17,8 @@ const profile = {
   initials: 'SH',
   title: { fr: 'Développeur Full Stack Senior', en: 'Senior Full Stack Developer' },
   heroLine: {
-    fr: 'Développeur Full Stack Senior · Java / Spring Boot · Full remote depuis Madagascar',
-    en: 'Senior Full Stack Developer · Java / Spring Boot · Fully remote from Madagascar',
+    fr: 'Développeur Full Stack Senior · Java / JavaScript / TypeScript · Full remote depuis Madagascar',
+    en: 'Senior Full Stack Developer · Java / JavaScript / TypeScript · Fully remote from Madagascar',
   },
   // Phrase d'accroche affichée en grand dans « À propos ».
   tagline: {
@@ -41,8 +41,8 @@ const profile = {
   photoSmall: 'assets/img/portrait-dark-560.webp',
   yearsOfExperience: 6,
   about: {
-    fr: 'Depuis plus de six ans, j’accompagne entreprises et organisations, à Madagascar comme en France, dans la création de leurs applications métier, plateformes e-commerce et outils internes. Je prends en charge tout le projet : comprendre votre besoin, concevoir la solution, la développer, la mettre en ligne et la faire évoluer. Vous avez un seul interlocuteur, qui vous tient informé à chaque étape. Basé à Antananarivo (GMT+3), je travaille en full remote sur des horaires communs avec l’Europe, et je m’intègre rapidement à une stack Java / Spring Boot existante.',
-    en: 'For more than six years, I have helped companies and organisations, in Madagascar and in France, build their business applications, e-commerce platforms and internal tools. I take care of the whole project: understanding your needs, designing the solution, building it, launching it and improving it over time. You get a single point of contact who keeps you informed at every step. Based in Antananarivo (GMT+3), I work fully remote on hours that overlap with Europe, and I quickly fit into an existing Java / Spring Boot stack.',
+    fr: 'Depuis plus de six ans, j’accompagne entreprises et organisations, à Madagascar comme en France, dans la création de leurs applications métier, plateformes e-commerce et outils internes. Je prends en charge tout le projet : comprendre votre besoin, concevoir la solution, la développer, la mettre en ligne et la faire évoluer. Vous avez un seul interlocuteur, qui vous tient informé à chaque étape. Basé à Antananarivo (GMT+3), je travaille en full remote sur des horaires communs avec l’Europe, et je m’intègre rapidement à une stack Java, JavaScript ou TypeScript existante.',
+    en: 'For more than six years, I have helped companies and organisations, in Madagascar and in France, build their business applications, e-commerce platforms and internal tools. I take care of the whole project: understanding your needs, designing the solution, building it, launching it and improving it over time. You get a single point of contact who keeps you informed at every step. Based in Antananarivo (GMT+3), I work fully remote on hours that overlap with Europe, and I quickly fit into an existing Java, JavaScript or TypeScript stack.',
   },
   // Laissez href vide pour masquer un lien.
   socials: [
@@ -1147,7 +1147,7 @@ const UI_STRINGS = {
   fr: {
     'meta.title': 'Safidy Herimampianina – Développeur Full Stack à Madagascar',
     'meta.description':
-      'Développeur full stack freelance à Antananarivo, Madagascar : Java / Spring Boot, React, PHP, .NET. Plus de 6 ans d’expérience. Mission ou poste à distance.',
+      'Développeur full stack freelance à Antananarivo, Madagascar : Java, JavaScript, TypeScript, React, PHP, .NET. Plus de 6 ans d’expérience. Mission ou poste à distance.',
     'meta.imageAlt': 'Safidy Herimampianina, développeur Full Stack senior en full remote depuis Madagascar',
     'a11y.skip': 'Aller au contenu',
     'a11y.menu': 'Ouvrir le menu',
@@ -1294,7 +1294,7 @@ const UI_STRINGS = {
   en: {
     'meta.title': 'Safidy Herimampianina – Full Stack Developer in Madagascar',
     'meta.description':
-      'Freelance full stack developer in Antananarivo, Madagascar: Java / Spring Boot, React, PHP, .NET. 6+ years of experience. Remote contracts or positions.',
+      'Freelance full stack developer in Antananarivo, Madagascar: Java, JavaScript, TypeScript, React, PHP, .NET. 6+ years of experience. Remote contracts or positions.',
     'meta.imageAlt': 'Safidy Herimampianina, senior Full Stack developer working fully remote from Madagascar',
     'a11y.skip': 'Skip to content',
     'a11y.menu': 'Open menu',
