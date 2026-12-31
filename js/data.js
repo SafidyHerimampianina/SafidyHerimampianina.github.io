@@ -20,7 +20,6 @@ const profile = {
     fr: 'Développeur Full Stack Senior · Java / Spring Boot · Full remote depuis Madagascar',
     en: 'Senior Full Stack Developer · Java / Spring Boot · Fully remote from Madagascar',
   },
-  roles: ['Full Stack Developer', 'Java / Spring Boot', 'React', 'DevOps & CI/CD'],
   // Phrase d'accroche affichée en grand dans « À propos ».
   tagline: {
     fr: 'Je crée des applications web qui font gagner du temps à vos équipes, et je m’occupe de tout, de l’idée à la mise en ligne.',
@@ -37,14 +36,13 @@ const profile = {
   website: 'https://safidyherimampianina.github.io/',
   // CV de chaque langue, générés par `node tools/cv.mjs` (voir le bloc `cv` plus bas).
   cv: { fr: 'assets/CV_Safidy_Herimampianina.pdf', en: 'assets/CV_Safidy_Herimampianina_EN.pdf' },
-  // Portrait retouché sur fond studio calé sur la couleur du site (#1c1f24), pour qu'il se fonde dans la page.
-  // Variante sur fond gris clair d'origine : 'assets/img/portrait.webp' / 'assets/img/portrait-560.webp'.
+  // Portrait sur fond studio sombre, cadré dans « À propos ». Photo du Hero : assets/img/hero.webp (css/style.css).
   photo: 'assets/img/portrait-dark.webp',
   photoSmall: 'assets/img/portrait-dark-560.webp',
   yearsOfExperience: 6,
   about: {
-    fr: 'Depuis plus de six ans, j’accompagne entreprises et organisations, à Madagascar comme en France, dans la création de leurs applications métier, plateformes e-commerce et outils internes. Je prends en charge tout le projet : comprendre votre besoin, concevoir la solution, la développer, la mettre en ligne et la faire évoluer. Vous avez un seul interlocuteur, en français ou en anglais, qui vous tient informé à chaque étape. Basé à Antananarivo (GMT+3), je travaille en full remote sur des horaires communs avec l’Europe, et je m’intègre rapidement à une stack Java / Spring Boot existante.',
-    en: 'For more than six years, I have helped companies and organisations, in Madagascar and in France, build their business applications, e-commerce platforms and internal tools. I take care of the whole project: understanding your needs, designing the solution, building it, launching it and improving it over time. You get a single point of contact, in English or French, who keeps you informed at every step. Based in Antananarivo (GMT+3), I work fully remote on hours that overlap with Europe, and I quickly fit into an existing Java / Spring Boot stack.',
+    fr: 'Depuis plus de six ans, j’accompagne entreprises et organisations, à Madagascar comme en France, dans la création de leurs applications métier, plateformes e-commerce et outils internes. Je prends en charge tout le projet : comprendre votre besoin, concevoir la solution, la développer, la mettre en ligne et la faire évoluer. Vous avez un seul interlocuteur, qui vous tient informé à chaque étape. Basé à Antananarivo (GMT+3), je travaille en full remote sur des horaires communs avec l’Europe, et je m’intègre rapidement à une stack Java / Spring Boot existante.',
+    en: 'For more than six years, I have helped companies and organisations, in Madagascar and in France, build their business applications, e-commerce platforms and internal tools. I take care of the whole project: understanding your needs, designing the solution, building it, launching it and improving it over time. You get a single point of contact who keeps you informed at every step. Based in Antananarivo (GMT+3), I work fully remote on hours that overlap with Europe, and I quickly fit into an existing Java / Spring Boot stack.',
   },
   // Laissez href vide pour masquer un lien.
   socials: [
@@ -54,7 +52,7 @@ const profile = {
   languages: [
     { name: { fr: 'Malagasy', en: 'Malagasy' }, level: { fr: 'Langue maternelle', en: 'Native' } },
     { name: { fr: 'Français', en: 'French' }, level: { fr: 'Courant', en: 'Fluent' } },
-    { name: { fr: 'Anglais', en: 'English' }, level: { fr: 'Professionnel', en: 'Professional' } },
+    { name: { fr: 'Anglais', en: 'English' }, level: { fr: 'Débutant à l’oral', en: 'Beginner speaker' } },
   ],
   interests: [
     { fr: 'Guitare', en: 'Guitar' },
@@ -70,7 +68,7 @@ const stats = [
   { value: 6, suffix: { fr: '+', en: '+' }, label: { fr: 'années d’expérience', en: 'years of experience' } },
   { value: 5, suffix: { fr: '+', en: '+' }, label: { fr: 'projets & clients majeurs', en: 'major projects & clients' } },
   { value: 15, suffix: { fr: '+', en: '+' }, label: { fr: 'technologies maîtrisées', en: 'technologies mastered' } },
-  { value: 3, suffix: { fr: '', en: '' }, label: { fr: 'langues parlées : malgache, français, anglais', en: 'languages: Malagasy, French, English' } },
+  { value: 3, suffix: { fr: '', en: '' }, label: { fr: 'langues : malgache, français, anglais (débutant à l’oral)', en: 'languages: Malagasy, French, English (beginner when speaking)' } },
 ];
 
 /** Les 3 services proposés aux clients (section « Ce que je fais pour vous »). */
@@ -79,7 +77,6 @@ const expertise = [
     icon: 'briefcase',
     title: { fr: 'Applications métier', en: 'Business applications' },
     subtitle: { fr: 'sur mesure et sécurisées', en: 'custom-built and secure' },
-    underline: 'amber', // couleur du soulignement : amber, cream ou copper
     text: {
       fr: 'Je transforme vos processus (ventes, stocks, facturation, RH) en une application web fiable, sécurisée et pensée pour vos équipes.',
       en: 'I turn your processes (sales, inventory, invoicing, HR) into a reliable, secure web application built around your teams.',
@@ -90,7 +87,6 @@ const expertise = [
     icon: 'cart',
     title: { fr: 'Sites & e-commerce', en: 'Websites & e-commerce' },
     subtitle: { fr: 'rapides, même sur mobile', en: 'fast, even on mobile' },
-    underline: 'cream',
     text: {
       fr: 'Des interfaces claires et rapides, sur ordinateur comme sur mobile, qui rassurent vos visiteurs et les transforment en clients.',
       en: 'Clear, fast interfaces on desktop and mobile that reassure your visitors and turn them into customers.',
@@ -101,7 +97,6 @@ const expertise = [
     icon: 'rocket',
     title: { fr: 'Mise en ligne & suivi', en: 'Launch & support' },
     subtitle: { fr: 'automatisés, sans coupure', en: 'automated, no downtime' },
-    underline: 'copper',
     text: {
       fr: 'Chaque amélioration est vérifiée puis mise en ligne automatiquement, sans interrompre votre activité. Votre application reste rapide et disponible.',
       en: 'Every improvement is checked, then released automatically without disrupting your business. Your application stays fast and available.',
@@ -292,26 +287,6 @@ const strengths = [
   },
 ];
 
-/** Logos du bandeau défilant. */
-const marquee = [
-  { name: 'Java', icon: 'openjdk' },
-  { name: 'Spring Boot', icon: 'springboot' },
-  { name: 'React', icon: 'react' },
-  { name: 'TypeScript', icon: 'typescript' },
-  { name: 'PostgreSQL', icon: 'postgresql' },
-  { name: 'MySQL', icon: 'mysql' },
-  { name: 'Docker', icon: 'docker' },
-  { name: 'GitHub Actions', icon: 'githubactions' },
-  { name: 'GitLab CI', icon: 'gitlab' },
-  { name: 'Jenkins', icon: 'jenkins' },
-  { name: '.NET', icon: 'dotnet' },
-  { name: 'PHP', icon: 'php' },
-  { name: 'Symfony', icon: 'symfony' },
-  { name: 'Node.js', icon: 'nodedotjs' },
-  { name: 'Elasticsearch', icon: 'elasticsearch' },
-  { name: 'Git', icon: 'git' },
-];
-
 /** Filtres de la section Réalisations. */
 const projectFilters = [
   { id: 'web', label: { fr: 'Applications web', en: 'Web applications' } },
@@ -320,20 +295,17 @@ const projectFilters = [
 ];
 
 /**
- * Études de cas. `size` pilote la grille : 'full' (toute la largeur), 'wide' (2 colonnes), 'tall' (2 lignes) ou 'normal'.
+ * Études de cas, dans l'ordre d'affichage. `mockup: true` signale une maquette illustrative.
  * `image` (optionnel) : chemin d'une capture dans assets/img/projects/ ; sinon une maquette CSS est générée.
  * `demoUrl` / `codeUrl` vides = boutons masqués.
  */
 const projects = [
   {
     id: 'async',
-    featured: true,
     category: 'web',
-    size: 'full',
     title: { fr: 'ASYNC — ERP de gestion d’entreprise', en: 'ASYNC — business management ERP' },
     client: 'BICI',
-    year: { fr: '2024 – sept. 2026', en: '2024 – Sep 2026' },
-    cover: { from: '#262d36', to: '#c2652a', mock: 'dashboard' },
+    year: { fr: '2024 – aujourd’hui', en: '2024 – present' },
     image: 'assets/img/projects/async.webp',
     summary: {
       fr: 'ERP complet développé chez BICI : ventes, achats, stock, caisse, comptabilité et pilotage réunis dans une seule application.',
@@ -366,8 +338,8 @@ const projects = [
       ],
     },
     role: {
-      fr: 'Développeur full stack du lancement du projet en 2024 à septembre 2026 : participation au développement de tous les modules, du back-end aux écrans.',
-      en: 'Full stack developer from the project start in 2024 to September 2026: contributed to every module, from the back-end to the screens.',
+      fr: 'Développeur full stack depuis le lancement du projet en 2024 : participation au développement de tous les modules, du back-end aux écrans.',
+      en: 'Full stack developer since the project started in 2024: contributing to every module, from the back-end to the screens.',
     },
     result: {
       fr: 'Un seul outil pour gérer et suivre toute l’activité de l’entreprise, avec les indicateurs clés dès la page d’accueil.',
@@ -380,12 +352,11 @@ const projects = [
   {
     id: 'omapi',
     category: 'web',
-    size: 'wide',
     title: { fr: 'Back-office OMAPI', en: 'OMAPI back-office' },
     client: 'OMAPI',
     year: '2023 – 2024',
-    cover: { from: '#2c333d', to: '#c2652a', mock: 'dashboard' },
-    image: 'assets/img/projects/omapi.webp', // maquette illustrative (pas de capture disponible)
+    image: 'assets/img/projects/omapi.webp',
+    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
     summary: {
       fr: 'Plateforme de gestion de la propriété industrielle avec moteur de formulaires et CRUD génériques.',
       en: 'Industrial property management platform with a form engine and generic CRUD.',
@@ -427,11 +398,10 @@ const projects = [
   {
     id: 'supermarche',
     category: 'web',
-    size: 'tall',
     title: { fr: 'E-commerce Supermarche.mg & Express.mg', en: 'Supermarche.mg & Express.mg e-commerce' },
     client: 'Supermarche.mg',
     year: '2021 – 2022',
-    cover: { from: '#1f3a2c', to: '#16a34a', mock: 'store', labels: ['supermarche.mg', 'express.mg'] },
+    cover: { labels: ['supermarche.mg', 'express.mg'] },
     summary: {
       fr: 'Optimisation et évolution de deux sites e-commerce malgaches : un supermarché en ligne et une plateforme de recharge mobile.',
       en: 'Optimisation and evolution of two Malagasy e-commerce sites: an online supermarket and a mobile top-up platform.',
@@ -463,11 +433,9 @@ const projects = [
   {
     id: 'ketrika',
     category: 'web',
-    size: 'wide',
     title: { fr: 'E-commerce & billetterie Ketrika.com', en: 'Ketrika.com e-commerce & ticketing' },
     client: 'Ketrika.com',
-    year: { fr: '2024 – sept. 2026', en: '2024 – Sep 2026' },
-    cover: { from: '#2c333d', to: '#d9823f', mock: 'seats' },
+    year: { fr: '2024 – aujourd’hui', en: '2024 – present' },
     image: 'assets/img/projects/ketrika.webp',
     summary: {
       fr: 'Refonte d’un site e-commerce et billetterie en ligne avec plan de salle interactif.',
@@ -498,8 +466,8 @@ const projects = [
       ],
     },
     role: {
-      fr: 'Mainteneur du projet de 2024 à septembre 2026 : développement front-end et back-end, de la refonte de l’interface aux API REST, puis maintenance et évolutions.',
-      en: 'Project maintainer from 2024 to September 2026: front-end and back-end development, from the interface redesign to the REST APIs, plus maintenance and improvements.',
+      fr: 'Mainteneur du projet depuis 2024 : développement front-end et back-end, de la refonte de l’interface aux API REST, puis maintenance et évolutions.',
+      en: 'Project maintainer since 2024: front-end and back-end development, from the interface redesign to the REST APIs, plus maintenance and improvements.',
     },
     result: {
       fr: 'Un parcours de réservation fluide et engageant, de meilleures performances et une meilleure satisfaction des utilisateurs.',
@@ -512,13 +480,11 @@ const projects = [
   {
     id: 'stock',
     category: 'data',
-    size: 'tall',
     title: { fr: 'PO-BOT — commandes fournisseurs automatiques', en: 'PO-BOT — automatic supplier purchase orders' },
     client: 'Supermarche.mg',
     year: '2021 – 2022',
-    cover: { from: '#262d36', to: '#9a4316', mock: 'stock' },
-    image: 'assets/img/projects/po-bot.webp', // maquette illustrative (pas de capture disponible)
-    imagePosition: '10% 50%', // cadrage dans les cartes recadrées : garde la marque PO-BOT et le tableau
+    image: 'assets/img/projects/po-bot.webp',
+    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
     summary: {
       fr: 'Robot qui envoie automatiquement un email de commande au fournisseur dès qu’un produit atteint son stock minimum.',
       en: 'A bot that automatically emails a purchase order to the supplier as soon as a product reaches its minimum stock.',
@@ -557,12 +523,11 @@ const projects = [
   {
     id: 'safram',
     category: 'devops',
-    size: 'normal',
     title: { fr: 'Pipelines CI/CD & Azure Functions — SAFRAM', en: 'CI/CD pipelines & Azure Functions — SAFRAM' },
     client: 'SAFRAM',
     year: '2022 – 2023',
-    cover: { from: '#36404c', to: '#d9823f', mock: 'pipeline' },
-    image: 'assets/img/projects/safram.webp', // maquette illustrative (pas de capture disponible)
+    image: 'assets/img/projects/safram.webp',
+    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
     summary: {
       fr: 'Automatisation DevOps et processus métier sur Azure, en télétravail pour la France.',
       en: 'DevOps and business process automation on Azure, remote for a French client.',
@@ -591,12 +556,11 @@ const projects = [
   {
     id: 'reporting',
     category: 'data',
-    size: 'normal',
     title: { fr: 'Reporting décisionnel Google Data Studio', en: 'Google Data Studio business reporting' },
     client: 'Supermarche.mg',
     year: '2021 – 2022',
-    cover: { from: '#2c333d', to: '#e8843f', mock: 'chart' },
-    image: 'assets/img/projects/reporting.webp', // maquette illustrative (pas de capture disponible)
+    image: 'assets/img/projects/reporting.webp',
+    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
     summary: {
       fr: 'Requêtes SQL complexes et tableaux de bord pour les équipes de décision.',
       en: 'Complex SQL queries and dashboards for decision-makers.',
@@ -628,12 +592,11 @@ const projects = [
   {
     id: 'inother',
     category: 'web',
-    size: 'normal',
     title: { fr: 'Plateforme e-commerce Inother', en: 'Inother e-commerce platform' },
     client: 'Inother SARLU',
     year: '2019',
-    cover: { from: '#262d36', to: '#c96a2e', mock: 'shop' },
-    image: 'assets/img/projects/inother.webp', // maquette illustrative (pas de capture disponible)
+    image: 'assets/img/projects/inother.webp',
+    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
     summary: {
       fr: 'Boutique en ligne de produits alimentaires, conçue et déployée en stage.',
       en: 'Online food store, designed and deployed during an internship.',
@@ -667,7 +630,7 @@ const experiences = [
     role: { fr: 'Développeur Full Stack', en: 'Full Stack Developer' },
     company: 'BICI',
     location: { fr: 'Madagascar', en: 'Madagascar' },
-    period: { fr: '2020 – sept. 2026', en: '2020 – Sep 2026' },
+    period: { fr: '2020 – aujourd’hui', en: '2020 – present' },
     summary: {
       fr: 'Projets internes, projets pour des clients locaux et interventions à distance sur des projets internationaux en tant que consultant.',
       en: 'Internal projects, projects for local clients and remote work on international projects as a consultant.',
@@ -695,16 +658,16 @@ const experiences = [
       {
         title: { fr: 'ASYNC — ERP de gestion d’entreprise', en: 'ASYNC — business management ERP' },
         project: 'async', // étude de cas liée dans le CV
-        period: { fr: '2024 – sept. 2026', en: '2024 – Sep 2026' },
+        period: { fr: '2024 – aujourd’hui', en: '2024 – present' },
         highlights: {
           fr: [
-            'ERP interne développé chez BICI, du lancement du projet en 2024 à septembre 2026',
+            'ERP interne développé chez BICI depuis le lancement du projet en 2024',
             'Participation au développement de tous les modules : ventes, achats, stock, caisse, comptabilité, tiers, gestion électronique des documents',
             'Tableau de bord de pilotage : chiffre d’affaires, ventes du jour, de la semaine et du mois, courbe d’évolution',
             'Modules d’analyse, de prévision, de rapports et d’historique ; recherche globale et listes configurables',
           ],
           en: [
-            'Internal ERP built at BICI, from the project start in 2024 to September 2026',
+            'Internal ERP built at BICI since the project started in 2024',
             'Contributed to every module: sales, purchasing, inventory, cash desk, accounting, third parties, document management',
             'Management dashboard: revenue, sales for the day, week and month, trend chart',
             'Analysis, forecasting, reporting and history modules; global search and configurable lists',
@@ -714,16 +677,16 @@ const experiences = [
       },
       {
         title: { fr: 'Ketrika.com — e-commerce & billetterie en ligne', en: 'Ketrika.com — e-commerce & online ticketing' },
-        period: { fr: '2024 – sept. 2026', en: '2024 – Sep 2026' },
+        period: { fr: '2024 – aujourd’hui', en: '2024 – present' },
         highlights: {
           fr: [
-            'Mainteneur du projet de 2024 à septembre 2026',
+            'Mainteneur du projet depuis 2024',
             'Refonte du design : ergonomie et navigation améliorées',
             'Développement front-end et back-end (Java, JEE, JSP) et API REST pour le contenu dynamique',
             'Billetterie en ligne avec plan de salle interactif et disponibilité des places en temps réel',
           ],
           en: [
-            'Project maintainer from 2024 to September 2026',
+            'Project maintainer since 2024',
             'Design overhaul: improved ergonomics and navigation',
             'Front-end and back-end development (Java, JEE, JSP) and REST APIs for dynamic content',
             'Online ticketing with an interactive seating plan and real-time seat availability',
@@ -910,8 +873,8 @@ const faq = [
   {
     q: { fr: 'Pourquoi travailler avec un développeur basé à Madagascar ?', en: 'Why work with a developer based in Madagascar?' },
     a: {
-      fr: 'Vous travaillez avec un développeur Full Stack senior francophone et anglophone, sur un fuseau horaire proche de l’Europe, qui a plus de six ans d’expérience sur des applications en production (Java, React, CI/CD) pour des clients à Madagascar et en France.',
-      en: 'You work with a senior Full Stack developer who speaks French and English, in a time zone close to Europe, with more than six years of experience on production applications (Java, React, CI/CD) for clients in Madagascar and France.',
+      fr: 'Vous travaillez avec un développeur Full Stack senior francophone, sur un fuseau horaire proche de l’Europe, qui a plus de six ans d’expérience sur des applications en production (Java, React, CI/CD) pour des clients à Madagascar et en France.',
+      en: 'You work with a senior Full Stack developer who speaks French, in a time zone close to Europe, with more than six years of experience on production applications (Java, React, CI/CD) for clients in Madagascar and France.',
     },
   },
   {
@@ -945,8 +908,8 @@ const faq = [
   {
     q: { fr: 'En quelles langues pouvons-nous travailler ?', en: 'Which languages can we work in?' },
     a: {
-      fr: 'En français ou en anglais, à l’écrit comme à l’oral. Le malgache est ma langue maternelle.',
-      en: 'French or English, written and spoken. Malagasy is my native language.',
+      fr: 'En français, à l’écrit comme à l’oral. En anglais, je préfère échanger par écrit, car je débute à l’oral. Le malgache est ma langue maternelle.',
+      en: 'French, written and spoken. In English I prefer to communicate in writing, as I am a beginner when speaking. Malagasy is my native language.',
     },
   },
 ];
@@ -983,8 +946,8 @@ const cv = {
     en: 'Senior Full Stack Developer · Java / Spring Boot',
   },
   summary: {
-    fr: 'Développeur Full Stack senior avec plus de six ans d’expérience dans la conception, le développement et la mise en production d’applications web métier : ERP, back-offices institutionnels, plateformes e-commerce et automatisation. Spécialiste Java / Spring Boot, je prends en charge un projet de bout en bout, de l’analyse du besoin à la mise en ligne et à la maintenance (Docker, CI/CD). Habitué au full remote avec la France, je travaille en français comme en anglais, sur des horaires communs avec l’Europe.',
-    en: 'Senior Full Stack developer with more than six years of experience designing, building and shipping business web applications: ERP, institutional back-offices, e-commerce platforms and automation. Specialised in Java / Spring Boot, I own projects end to end, from requirements analysis to release and maintenance (Docker, CI/CD). Experienced in fully remote work with France, I work in English and French, on hours that overlap with Europe.',
+    fr: 'Développeur Full Stack senior avec plus de six ans d’expérience dans la conception, le développement et la mise en production d’applications web métier : ERP, back-offices institutionnels, plateformes e-commerce et automatisation. Spécialiste Java / Spring Boot, je prends en charge un projet de bout en bout, de l’analyse du besoin à la mise en ligne et à la maintenance (Docker, CI/CD). Habitué au full remote avec la France, je travaille en français, sur des horaires communs avec l’Europe.',
+    en: 'Senior Full Stack developer with more than six years of experience designing, building and shipping business web applications: ERP, institutional back-offices, e-commerce platforms and automation. Specialised in Java / Spring Boot, I own projects end to end, from requirements analysis to release and maintenance (Docker, CI/CD). Experienced in fully remote work with France, I work in French, on hours that overlap with Europe.',
   },
   // Catégories de skillCategories reprises dans le CV, dans cet ordre.
   skills: ['backend', 'frontend', 'database', 'devops', 'mobile', 'tools', 'methods'],
@@ -1051,14 +1014,15 @@ const UI_STRINGS = {
     'nav.quick': 'Accès rapide',
     'nav.call': 'Appeler',
     'nav.write': 'Écrire',
-    'nav.d.expertise': '{{n}} technologies · {{areas}}',
-    'nav.d.about': '{{location}} · {{languages}}',
-    'nav.d.work': '{{n}} études de cas · {{clients}}',
-    'nav.d.experience': '{{years}}+ ans · {{companies}}',
-    'nav.d.education': '{{degree}}',
-    'nav.d.contact': '{{availability}}',
     'hero.available': 'Disponible pour de nouvelles opportunités',
-    'hero.iam': 'je suis',
+    'hero.hello': 'Bonjour !',
+    'hero.iam': 'Je suis',
+    'about.figures': 'En chiffres',
+    'experience.details': 'Voir le détail',
+    'work.more': 'Voir plus',
+    'work.mockup': 'Maquette illustrative',
+    'results.title': 'Des résultats concrets',
+    'results.pick': 'Choisir un projet',
     'hero.trusted': 'Ils m’ont fait confiance',
     'hero.ctaWork': 'Voir mes projets',
     'hero.ctaContact': 'Me contacter',
@@ -1078,7 +1042,6 @@ const UI_STRINGS = {
     'work.title': 'Mes réalisations',
     'work.intro':
       'Back-offices institutionnels, e-commerce, automatisation et pipelines DevOps : des applications métier conçues, livrées et maintenues en production pour des clients locaux et internationaux.',
-    'work.featured': 'Projet phare',
     'work.onlineStore': 'Boutique en ligne',
     'work.view': 'Voir le projet',
     'work.filterBy': 'Filtrer par',
@@ -1112,6 +1075,7 @@ const UI_STRINGS = {
     'process.title': 'Comment nous travaillerons ensemble',
     'experience.title': 'Expérience professionnelle',
     'experience.missions': 'Missions notables',
+    'experience.mission': 'Mission chez',
     'education.title': 'Formation & distinctions',
     'education.awards': 'Distinction',
     'education.current': 'en cours',
@@ -1193,14 +1157,15 @@ const UI_STRINGS = {
     'nav.quick': 'Quick access',
     'nav.call': 'Call',
     'nav.write': 'Email',
-    'nav.d.expertise': '{{n}} technologies · {{areas}}',
-    'nav.d.about': '{{location}} · {{languages}}',
-    'nav.d.work': '{{n}} case studies · {{clients}}',
-    'nav.d.experience': '{{years}}+ years · {{companies}}',
-    'nav.d.education': '{{degree}}',
-    'nav.d.contact': '{{availability}}',
     'hero.available': 'Open to new opportunities',
-    'hero.iam': 'i am a',
+    'hero.hello': 'Hello!',
+    'hero.iam': 'I’m',
+    'about.figures': 'Key figures',
+    'experience.details': 'See details',
+    'work.more': 'Load more',
+    'work.mockup': 'Illustrative mockup',
+    'results.title': 'Real results',
+    'results.pick': 'Choose a project',
     'hero.trusted': 'Trusted by',
     'hero.ctaWork': 'See my work',
     'hero.ctaContact': 'Get in touch',
@@ -1220,7 +1185,6 @@ const UI_STRINGS = {
     'work.title': 'My work',
     'work.intro':
       'Institutional back-offices, e-commerce, automation and DevOps pipelines: business applications designed, shipped and maintained in production for local and international clients.',
-    'work.featured': 'Featured project',
     'work.onlineStore': 'Online store',
     'work.view': 'View project',
     'work.filterBy': 'Filter by',
@@ -1254,6 +1218,7 @@ const UI_STRINGS = {
     'process.title': 'How we’ll work together',
     'experience.title': 'Professional experience',
     'experience.missions': 'Notable engagements',
+    'experience.mission': 'Assignment at',
     'education.title': 'Education & awards',
     'education.awards': 'Distinction',
     'education.current': 'in progress',

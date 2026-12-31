@@ -5,9 +5,9 @@ Site statique en **HTML, CSS et JavaScript natif** : aucun framework, aucune dé
 Conçu pour être publié sur **GitHub Pages** tel quel. Un script de pré-rendu (`node tools/prerender.mjs`)
 écrit le contenu en dur dans le HTML pour le référencement : à relancer après chaque modification (voir plus bas).
 
-Direction artistique : thème sombre, titre massif sur une scène de cubes 3D en CSS, navigation `// mono`
-numérotée, cartes d'expertise encadrées, grille de réalisations filtrable, accordéons violets pour
-l'expérience, contact en panneaux colorés.
+Direction artistique : fond ardoise et accent turquoise, accueil en photo teintée, menu plein écran, titres en dégradé,
+frises centrales pour la formation et l'expérience, mur de réalisations turquoise. Style inspiré du modèle ComeOut
+(thème payant) et entièrement réécrit : aucun fichier, image ou texte du modèle n'est utilisé.
 
 ## Arborescence
 
@@ -24,6 +24,7 @@ css/style.css           Tout le style : couleurs, composants, responsive, réduc
 js/data.js              ← TOUT le contenu modifiable : CV (FR/EN), clés EmailJS, textes d'interface
 js/script.js            Toute la logique (aucune modification nécessaire)
 assets/
+  fonts/                Open Sans (licence OFL)
   img/                  Logo, portrait, icône iPhone, image de partage, captures de projets
   CV_Safidy_Herimampianina.pdf, CV_Safidy_Herimampianina_EN.pdf   CV générés par tools/cv.mjs
 favicon.svg, robots.txt, sitemap.xml, site.webmanifest
@@ -44,7 +45,7 @@ Après une modification, rechargez simplement la page, puis lancez `node tools/p
 | Coordonnées, accroche, photo   | `profile`                                  |
 | LinkedIn / GitHub              | `profile.socials` (un `href` vide = masqué) |
 | Chiffres clés                  | `stats`                                    |
-| Compétences / niveaux / logos  | `skillCategories`, `skillLevels`, `marquee` |
+| Compétences / points forts     | `skillCategories`, `strengths`             |
 | Projets (études de cas)        | `projects`                                 |
 | Expériences et missions        | `experiences`                              |
 | Formation                      | `education`                                |
@@ -53,17 +54,15 @@ Après une modification, rechargez simplement la page, puis lancez `node tools/p
 | Référencement (liens sociaux, employeur, adresses des pages) | `seo`        |
 | Boutons, titres de section…    | `UI_STRINGS` (en bas du fichier)           |
 
-- **Photo** : portrait retouché sur fond studio de la couleur exacte du site (`#1c1f24`), pour qu'il se fonde
-  dans la page : `assets/img/portrait-dark.webp` (960×1200) + `portrait-dark-560.webp` (mobile).
-  Variante sur le fond gris clair d'origine : `portrait.webp` / `portrait-560.webp` (à indiquer dans `photo` /
-  `photoSmall` de `js/data.js` et dans `index.html`). Si vous changez la couleur de fond du site, la photo doit suivre.
+- **Photos** : `assets/img/portrait-dark.webp` (« À propos », avec ses versions -560 et -720) et `assets/img/hero.webp`
+  (accueil, en noir et blanc : la couleur vient de `.hero` dans `css/style.css`).
 - **Logo** : `assets/img/logo-s.svg` (le « S » seul, couleur héritée) ; `favicon.svg` (icône carrée) ;
   `assets/img/apple-touch-icon.png` (icône iPhone). Le même tracé est intégré dans `index.html` (barre de navigation et preloader).
 - **Image de partage** (réseaux sociaux) : `assets/img/og-image.jpg` (1200×630).
 - **CV** : généré à partir de `js/data.js` par `node tools/cv.mjs` (voir « CV » plus bas) ;
   chaque version du site propose le CV de sa langue.
-- **Captures de projets** : voir `assets/img/projects/README.md`. Sans image, une maquette CSS est générée.
-- **Logos** : champ `icon` = slug [Simple Icons](https://simpleicons.org) (ex. `springboot`). Sans slug, une puce ambrée s’affiche.
+- **Captures de projets** : voir `assets/img/projects/README.md`. Sans image, une vignette avec les noms `cover.labels` s'affiche. `mockup: true` ajoute la mention « Maquette illustrative ».
+- **Logos** : champ `icon` = slug [Simple Icons](https://simpleicons.org) (ex. `springboot`). Sans slug, une puce s’affiche.
 
 ## Formulaire de contact (EmailJS)
 
@@ -96,15 +95,12 @@ sur `index.html`, et autorisez aussi cette adresse locale dans **Domains** le te
 
 ## Fonctionnalités
 
-- Preloader « SH » (< 1,5 s), titre révélé lettre par lettre, rôles en machine à écrire
-- Scène 3D en CSS pur (cubes + orbe lumineuse) avec parallaxe souris et scroll
-- Code Java qui se tape dans la section Expertise, compteurs animés, barres de niveau
-- Grille de compétences et de réalisations filtrables, bandeau de logos infini
-- Cartes projet en tilt 3D, modale d'étude de cas (Contexte → Problème → Solution → Stack → Rôle → Résultat)
-- Accordéon d'expérience avec missions imbriquées
+- Écran de chargement (< 1 s), accueil avec photo teintée et parallaxe, en-tête fixe après défilement
+- Menu plein écran, apparitions au défilement, frises formation et expérience (détails dépliables)
+- Barres de compétences : la longueur représente les années de pratique, calculées depuis `experiences` et `projects`
+- Compétences et réalisations filtrables, « Voir plus » au-delà de six projets, fenêtre d'étude de cas
+- Résultats des projets en défilement automatique (en pause au survol et au clavier)
 - Palette de commandes **Ctrl/⌘ + K** : navigation, langue, CV, copie de l'email
-- Navigation « glass » au scroll, scroll spy, menu mobile animé, barre de progression
-- Curseur personnalisé et boutons magnétiques (souris uniquement)
 - Bilingue : `index.html` en français, `en.html` en anglais ; le bouton FR / EN change la langue sans recharger
   (l'accueil retient le choix, `?lang=en` ou `?lang=fr` force une langue)
 - Une page par étude de cas (`projets/<id>/`, `projects/<id>/`) ; sur l'accueil, un clic ouvre l'étude dans une fenêtre

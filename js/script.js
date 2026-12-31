@@ -95,6 +95,10 @@ const Utils = (() => {
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
     send: '<path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    waves: '<path d="M2 7c2 0 2 2 5 2s3-2 5-2 2 2 5 2 3-2 5-2M2 13c2 0 2 2 5 2s3-2 5-2 2 2 5 2 3-2 5-2M2 19c2 0 2 2 5 2s3-2 5-2 2 2 5 2 3-2 5-2"/>',
+    mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',
+    up: '<path d="m6 15 6-6 6 6"/>',
     command: '<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>',
     alert: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
     linkedin:
@@ -263,12 +267,11 @@ const Scroll = (() => {
 
 /* ════════════════════ effects ════════════════════ */
 const Effects = (() => {
-  const { $, $$, finePointer, reducedMotion } = Utils;
+  const { $, $$, reducedMotion } = Utils;
 
   /* ---------- Révélations au scroll ---------- */
   let revealObserver;
   function initReveal() {
-    $$('[data-delay]').forEach((el) => el.style.setProperty('--d', el.dataset.delay));
     if (reducedMotion() || !('IntersectionObserver' in window)) {
       $$('.reveal').forEach((el) => el.classList.add('is-visible'));
       return;
@@ -280,7 +283,7 @@ const Effects = (() => {
           e.target.classList.add('is-visible');
           revealObserver.unobserve(e.target);
         }),
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
     );
     $$('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
     observeOnce($('#process-steps'), (el) => el.classList.add('is-visible'));
@@ -301,43 +304,6 @@ const Effects = (() => {
       { threshold },
     );
     io.observe(el);
-  }
-
-  /* ---------- Texte découpé lettre par lettre ---------- */
-  function splitText() {
-    $$('[data-split]').forEach((el) => {
-      el.innerHTML = [...el.dataset.split]
-        .map((c, i) => `<span class="char" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`)
-        .join('');
-    });
-  }
-
-  /* ---------- Machine à écrire (rôles) ---------- */
-  function typewriter(el, words) {
-    if (!el || !words.length) return;
-    if (reducedMotion()) {
-      el.textContent = words.join(' · ');
-      return;
-    }
-    let w = 0;
-    let c = 0;
-    let deleting = false;
-    const tick = () => {
-      const word = words[w % words.length];
-      c += deleting ? -1 : 1;
-      el.textContent = word.slice(0, c);
-      let delay = deleting ? 40 : 75;
-      if (!deleting && c === word.length) {
-        deleting = true;
-        delay = 1700;
-      } else if (deleting && c === 0) {
-        deleting = false;
-        w += 1;
-        delay = 350;
-      }
-      setTimeout(tick, delay);
-    };
-    tick();
   }
 
   /* ---------- Compteurs ---------- */
@@ -366,73 +332,22 @@ const Effects = (() => {
 
   /* ---------- Barres de niveau ---------- */
   function initLevels() {
-    observeOnce($('.levels'), (el) => el.classList.add('is-visible'));
+    observeOnce($('#levels'), (el) => el.classList.add('is-visible'));
   }
 
-  function initMagnetic() {
-    if (!finePointer() || reducedMotion()) return;
-    let active = null;
-    document.addEventListener('pointermove', (e) => {
-      const el = e.target.closest?.('.magnetic');
-      if (active && active !== el) {
-        active.style.transform = '';
-        active = null;
-      }
-      if (!el) return;
-      active = el;
-      const r = el.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * 0.3;
-      const dy = (e.clientY - (r.top + r.height / 2)) * 0.35;
-      el.style.transition = 'transform 0.15s ease-out';
-      el.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-    document.addEventListener('pointerleave', () => active && (active.style.transform = ''), true);
-  }
-
-  /* ---------- Inclinaison 3D des cartes projet ---------- */
-  function initTilt(container) {
-    if (!container || !finePointer() || reducedMotion()) return;
-    container.addEventListener('pointermove', (e) => {
-      const card = e.target.closest('.project');
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      card.style.transform = `perspective(1000px) rotateX(${(0.5 - py) * 7}deg) rotateY(${(px - 0.5) * 7}deg)`;
-      card.style.setProperty('--gx', `${px * 100}%`);
-      card.style.setProperty('--gy', `${py * 100}%`);
-    });
-    container.addEventListener(
-      'pointerout',
-      (e) => {
-        const card = e.target.closest('.project');
-        if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
-      },
-      true,
-    );
-  }
-
-  /* ---------- Barre de progression, nav « glass », parallaxe du Hero ---------- */
+  /* ---------- En-tête fixe, bouton « haut de page », parallaxe de la photo d'accueil ---------- */
   function initScrollEffects() {
     const nav = $('#nav');
-    const bar = $('#scroll-progress');
-    const scene = $('#hero-scene');
+    const top = $('#to-top');
+    const photo = $('#hero-photo');
     const reduce = reducedMotion();
     let ticking = false;
-    let lastY = window.scrollY;
-
     const update = () => {
       ticking = false;
       const y = window.scrollY;
-      const delta = y - lastY;
-      if (Math.abs(delta) > 6) {
-        nav.classList.toggle('is-hidden', delta > 0 && y > innerHeight * 0.8);
-        lastY = y;
-      }
-      const max = document.documentElement.scrollHeight - innerHeight;
-      bar.style.setProperty('--progress', max > 0 ? (y / max).toFixed(4) : 0);
-      nav.classList.toggle('is-scrolled', y > 24);
-      if (!reduce && y < innerHeight * 1.2) scene.style.setProperty('--sy', (y * 0.35).toFixed(1));
+      nav.classList.toggle('is-scrolled', y > 220);
+      top.classList.toggle('is-on', y > 400);
+      if (!reduce && y < innerHeight * 1.2) photo.style.transform = `translate3d(0, ${(y * 0.4).toFixed(1)}px, 0)`;
     };
     window.addEventListener(
       'scroll',
@@ -445,20 +360,9 @@ const Effects = (() => {
       { passive: true },
     );
     update();
-
-    if (!reduce && finePointer()) {
-      window.addEventListener(
-        'pointermove',
-        (e) => {
-          scene.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3));
-          scene.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3));
-        },
-        { passive: true },
-      );
-    }
   }
 
-  return { initReveal, observeOnce, splitText, typewriter, initCounters, initLevels, initMagnetic, initTilt, initScrollEffects };
+  return { initReveal, initCounters, initLevels, initScrollEffects };
 })();
 
 /* ════════════════════ render ════════════════════ */
@@ -467,9 +371,9 @@ const Render = (() => {
   const { $, esc, icon } = Utils;
 
   /** Sections de la navigation, dans l'ordre de la page. */
-  const NAV = ['home', 'expertise', 'about', 'work', 'experience', 'education', 'contact'];
+  const NAV = ['home', 'about', 'education', 'experience', 'expertise', 'work', 'contact'];
 
-  const state = { skillFilter: 'all', projectFilter: 'all', openAccordion: 'bici' };
+  const state = { skillFilter: 'all', projectFilter: 'all', expanded: false };
 
   // Logos embarqués (js/icons.js) : une seule feuille de style, aucune requête réseau par logo.
   if (typeof ICON_PATHS === 'object') {
@@ -494,87 +398,35 @@ const Render = (() => {
   const projectHref = (p) => `${seo.projects[I18n.getLang()]}/${p.id}/`;
 
   /* ---------- Navigation ---------- */
-  /** Sections affichées dans les menus (l'accueil passe par le logo). */
-  const MENU = NAV.filter((id) => id !== 'home');
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 
-  const fill = (key, vars) => t(key).replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '');
-
-  /** Résumé du contenu de chaque section, calculé à partir de data.js. */
-  function sectionSummary(id) {
-    const skillCount = skillCategories.reduce((n, c) => n + c.skills.length, 0);
-    const uniq = (list) => [...new Set(list)];
-    switch (id) {
-      case 'expertise':
-        return fill('nav.d.expertise', { n: skillCount, areas: expertise.map((e) => l(e.title)).join(', ') });
-      case 'about':
-        return fill('nav.d.about', { location: l(profile.location), languages: profile.languages.map((x) => l(x.name)).join(', ') });
-      case 'work':
-        return fill('nav.d.work', { n: projects.length, clients: uniq(projects.map((p) => p.client)).slice(0, 3).join(', ') });
-      case 'experience':
-        return fill('nav.d.experience', { years: profile.yearsOfExperience, companies: experiences.map((e) => e.company).join(', ') });
-      case 'education':
-        return fill('nav.d.education', { degree: education[0] ? education[0].school : '' });
-      case 'contact':
-        return fill('nav.d.contact', { availability: l(profile.availability) });
-      default:
-        return '';
-    }
+  function socialLinks() {
+    const links = [
+      ...profile.socials.filter((x) => x.href).map((x) => ({ icon: x.label.toLowerCase(), label: x.label, href: x.href, external: true })),
+      { icon: 'mail', label: t('contact.email'), href: `mailto:${profile.email}` },
+      { icon: 'phone', label: t('contact.phone'), href: `tel:${profile.phone.replace(/\s/g, '')}` },
+    ];
+    return links
+      .map(
+        (x) =>
+          `<li><a href="${esc(x.href)}" aria-label="${esc(x.label)}"${x.external ? ' target="_blank" rel="me noopener noreferrer"' : ''}>${icon(x.icon, 20)}</a></li>`,
+      )
+      .join('');
   }
 
   function renderNav() {
-    const label = (id) => t(`nav.${id}`);
-    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-
-    $('#brand-role').textContent = l(profile.title);
-    $('.brand').setAttribute('aria-label', `Safidy H. ${l(profile.title)} — ${t('nav.brandLabel')}`);
-    $('#nav-cv').setAttribute('href', l(profile.cv));
-
-    $('#nav-links').innerHTML = MENU.map(
-      (id) => `
-      <li>
-        <a class="nav__link" href="#${id}" data-scroll="${id}" data-nav="${id}" aria-describedby="nav-d-${id}">${esc(label(id))}</a>
-        <div class="nav__preview" id="nav-d-${id}" role="tooltip"><strong>${esc(cap(label(id)))}</strong><span>${esc(sectionSummary(id))}</span></div>
-      </li>`,
-    ).join('');
-
-    $('#mobile-links').innerHTML = MENU.map(
-      (id, i) => `
-      <li style="--i:${i}">
-        <a class="m-link" href="#${id}" data-scroll="${id}" data-nav="${id}">
-          <span class="m-link__body">
-            <span class="m-link__label">${esc(label(id))}</span>
-            <span class="m-link__desc">${esc(sectionSummary(id))}</span>
-          </span>
-          ${icon('arrowRight', 20)}
-        </a>
-      </li>`,
-    ).join('');
-
-    const phoneHref = `tel:${profile.phone.replace(/\s/g, '')}`;
-    const socials = profile.socials.filter((s) => s.href);
-    $('#mobile-footer').innerHTML = `
-      <p class="m-available" style="--i:${MENU.length}"><span class="pulse" aria-hidden="true"></span>${esc(t('hero.available'))}</p>
-      <div style="--i:${MENU.length + 1}">
-        <p class="mobile-menu__label">${esc(t('nav.quick'))}</p>
-        <div class="m-quick">
-          <a href="mailto:${esc(profile.email)}">${icon('mail', 20)}<span>${esc(t('nav.write'))}</span></a>
-          <a href="${phoneHref}">${icon('phone', 20)}<span>${esc(t('nav.call'))}</span></a>
-          <a class="is-primary" href="${esc(l(profile.cv))}" download>${icon('download', 20)}<span>${esc(t('nav.cvShort'))}</span></a>
-        </div>
-      </div>
-      <div class="m-bottom" style="--i:${MENU.length + 2}">
-        <div class="lang-switch" role="group" aria-label="${esc(t('a11y.lang'))}">
-          <button type="button" data-lang="fr" lang="fr">FR</button>
-          <button type="button" data-lang="en" lang="en">EN</button>
-        </div>
-        <span>${socials.map((s) => `<a href="${esc(s.href)}" target="_blank" rel="me noopener noreferrer">${esc(s.label)}</a>`).join(' · ') || esc(l(profile.location))}</span>
-      </div>`;
+    $('#nav-socials').innerHTML = socialLinks();
+    $('#footer-socials').innerHTML = socialLinks();
+    $('#to-top').innerHTML = icon('up', 20);
+    $('#cta-icon').innerHTML = icon('send', 64);
+    $('#menu-links').innerHTML =
+      NAV.map((id) => `<li><a href="#${id}" data-scroll="${id}" data-nav="${id}">${esc(cap(t(`nav.${id}`)))}</a></li>`).join('') +
+      `<li><a href="${esc(l(profile.cv))}" download>${esc(t('nav.cv'))}</a></li>`;
   }
 
-  /* ---------- Hero ---------- */
+  /* ---------- Accueil ---------- */
   function renderHero() {
-    $('#hero-line').textContent = l(profile.heroLine);
-    $('#roles-sr').textContent = profile.roles.join(', ');
+    $('#hero-line').textContent = l(profile.heroLine).replaceAll(' · ', '\u00a0· '); // le point reste en fin de ligne
     $('#clients').innerHTML = clients.map((c) => `<li>${esc(c)}</li>`).join('');
   }
 
@@ -590,23 +442,19 @@ const Render = (() => {
     return { since, years: new Date().getFullYear() - since, refs: [...new Set(sources.map((x) => x.name))] };
   }
 
-  /* ---------- Expertise, à propos, compétences ---------- */
-  const underlineColors = { amber: 'var(--accent)', cream: 'var(--accent-soft)', copper: 'var(--accent-deep)' };
+  /* ---------- À propos, compétences, services ---------- */
+  const INTEREST_ICONS = ['music', 'waves', 'mic'];
 
   function renderExpertise() {
     $('#expertise-cards').innerHTML = expertise
       .map(
-        (e) => `
-        <article class="exp-card">
-          <div class="exp-card__head">
-            <span class="exp-card__icon">${icon(e.icon, 28)}</span>
-            <h3 class="exp-card__title" style="--u:${underlineColors[e.underline]}">
-              <u>${esc(l(e.title))}</u>
-              <small>${esc(l(e.subtitle))}</small>
-            </h3>
-          </div>
-          <p class="exp-card__text">${esc(l(e.text))}</p>
-          <ul class="exp-card__tech">${tags(e.tech)}</ul>
+        (e, i) => `
+        <article class="service${i === 1 ? ' service--main' : ''} reveal" data-anim="${i === 1 ? 'down' : 'up'}">
+          <p class="service__num" aria-hidden="true">0${i + 1}.</p>
+          <h3 class="service__title">${esc(l(e.title))}</h3>
+          <p class="service__sub">${esc(l(e.subtitle))}</p>
+          <p class="service__text">${esc(l(e.text))}</p>
+          <ul class="tags">${tags(e.tech)}</ul>
         </article>`,
       )
       .join('');
@@ -614,24 +462,25 @@ const Render = (() => {
     renderDelivery();
 
     $('#about-text').textContent = l(profile.about);
-    $('#about-meta').innerHTML = `
-      <dl><dt>${esc(t('contact.location'))}</dt><dd>${esc(l(profile.location))}<br /><span>${esc(l(profile.availability))}</span></dd></dl>
-      <dl><dt>${esc(t('about.languages'))}</dt>${profile.languages
-        .map((x) => `<dd>${esc(l(x.name))} <span>— ${esc(l(x.level))}</span></dd>`)
-        .join('')}</dl>
-      <dl><dt>${esc(t('about.interests'))}</dt>${profile.interests.map((x) => `<dd>${esc(l(x))}</dd>`).join('')}</dl>`;
-    const photo = $('#profile-photo');
-    photo.src = profile.photo;
-    photo.srcset = profile.photoSmall ? `${profile.photoSmall} 560w, ${profile.photo.replace('.webp', '-720.webp')} 720w, ${profile.photo} 960w` : '';
-    $('#portrait-role').textContent = `${l(profile.title)} · ${l(profile.location).split(',')[0]}`;
     $('#about-heading').textContent = l(profile.tagline);
+    const row = (key, value) => `<div><dt>${esc(t(key))}${I18n.getLang() === 'fr' ? ' ' : ''}:</dt> <dd>${value}</dd></div>`;
+    $('#about-meta').innerHTML =
+      row('contact.name', esc(profile.fullName)) +
+      row('contact.location', esc(l(profile.location))) +
+      row('contact.timezone', esc(profile.timezone.split(' · ')[0])) +
+      row('contact.phone', `<a href="tel:${profile.phone.replace(/\s/g, '')}">${esc(profile.phone)}</a>`) +
+      row('contact.email', `<a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>`) +
+      row('about.languages', profile.languages.map((x) => `${esc(l(x.name))} (${esc(l(x.level).toLowerCase())})`).join(', '));
     $('#about-cv').setAttribute('href', l(profile.cv));
+    $('#interests').innerHTML = profile.interests
+      .map((x, i) => `<li class="reveal" data-anim="${i % 2 ? 'down' : 'up'}"><span>${icon(INTEREST_ICONS[i] ?? 'music', 34)}</span>${esc(l(x))}</li>`)
+      .join('');
 
     $('#stats').innerHTML = stats
       .map(
         (s) => `
         <li>
-          <p class="stats__value"><span class="sr-only">${s.value}${esc(l(s.suffix))}</span><span aria-hidden="true"><span data-count="${s.value}">0</span><em>${esc(l(s.suffix))}</em></span></p>
+          <p class="stats__value"><span class="sr-only">${s.value}${esc(l(s.suffix))}</span><span aria-hidden="true"><span data-count="${s.value}">0</span>${esc(l(s.suffix))}</span></p>
           <p class="stats__label">${esc(l(s.label))}</p>
         </li>`,
       )
@@ -640,27 +489,21 @@ const Render = (() => {
     renderSkillFilters();
     renderSkills();
 
-    $('#levels').innerHTML = strengths
-      .map((s, i) => {
-        const { since, years, refs } = strengthEvidence(s);
+    // La barre représente les années de pratique, déduites des expériences : pas de pourcentage inventé.
+    const levels = strengths.map((s) => ({ s, ...strengthEvidence(s) }));
+    const scale = Math.max(...levels.map((x) => x.years)) + 1;
+    $('#levels').innerHTML = levels
+      .map(({ s, since, years, refs }) => {
         const shown = refs.slice(0, 3).join(', ') + (refs.length > 3 ? ` +${refs.length - 3}` : '');
         return `
-        <li class="strength" style="--i:${i}">
-          <span class="strength__logo">${logo(s.icon)}</span>
-          <div class="strength__body">
-            <div class="strength__head">
-              <h4 class="strength__name">${esc(l(s.name))}</h4>
-              <span class="strength__years"><strong>${years}</strong> ${esc(t('expertise.years'))}</span>
-            </div>
-            <p class="strength__text">${esc(l(s.text))}</p>
-            <p class="strength__refs">${esc(t('expertise.since'))} ${since} · ${esc(shown)}</p>
-          </div>
+        <li class="bar" style="--w:${Math.round((years / scale) * 100)}%">
+          <h3 class="bar__name">${esc(l(s.name))}</h3>
+          <div class="bar__track"><span class="bar__fill"><span class="bar__years">${years} ${esc(t('expertise.years'))}</span></span></div>
+          <p class="bar__text">${esc(l(s.text))}</p>
+          <p class="bar__refs">${esc(t('expertise.since'))} ${since} · ${esc(shown)}</p>
         </li>`;
       })
       .join('');
-
-    const items = marquee.map((m) => `<li>${logo(m.icon)}${esc(m.name)}</li>`).join('');
-    $('#marquee').innerHTML = items + items;
   }
 
   function renderSkillFilters() {
@@ -690,69 +533,10 @@ const Render = (() => {
   }
 
   /* ---------- Réalisations ---------- */
+  /** Visuel d'un projet : sa capture ou, à défaut, une vignette avec les noms de domaine. */
   function mockHTML(p) {
-    const { from, to, mock } = p.cover;
-    const vars = `--from:${from};--to:${to}`;
-    if (p.image) {
-      return `<div class="mock-cover" style="${vars}"><img src="${esc(p.image)}" alt="${esc(l(p.title))}" loading="lazy" decoding="async" width="1600" height="1000"${p.imagePosition ? ` style="object-position:${esc(p.imagePosition)}"` : ''} /></div>`;
-    }
-    // Visuel « logo » : grande icône de boutique en ligne et noms de domaine, sans fenêtre de navigateur
-    if (mock === 'store') {
-      const domains = (p.cover.labels ?? []).map((d) => `<span>${esc(d)}</span>`).join('');
-      return `<div class="mock-cover mock-store" style="${vars}"><span class="mock-store__icon">${icon('cart', 56)}</span><span class="mock-store__label">${esc(t('work.onlineStore'))}</span><div class="mock-store__domains">${domains}</div></div>`;
-    }
-    const bar = '<div class="mock__bar"><i></i><i></i><i></i><b></b></div>';
-    const lines = (n, widths = []) =>
-      Array.from({ length: n }, (_, i) => `<div class="mock__line" style="width:${widths[i] ?? 100}%"></div>`).join('');
-    let body = '';
-    switch (mock) {
-      case 'dashboard':
-        body = `<div class="mock__side">${'<i></i>'.repeat(6)}</div>
-          <div class="mock__main"><div class="mock__line mock__line--title"></div>
-          ${'<div class="mock__row"><i></i><i></i><i></i></div>'.repeat(6)}</div>`;
-        break;
-      case 'seats':
-        // Plan de salle : scène, places libres, occupées et sélectionnées
-        body = `<div class="mock__main"><div class="mock__line mock__line--title"></div><div class="mock__stage"></div>
-          <div class="mock__seats">${Array.from({ length: 40 }, (_, i) => `<i class="${[3, 4, 11, 17, 18, 25, 33].includes(i) ? 'is-taken' : [21, 22].includes(i) ? 'is-picked' : ''}"></i>`).join('')}</div></div>`;
-        break;
-      case 'shop':
-        body = `<div class="mock__main"><div class="mock__line mock__line--title"></div>
-          <div class="mock__tiles">${'<i></i>'.repeat(6)}</div></div>`;
-        break;
-      case 'stock':
-        body = `<div class="mock__main"><div class="mock__line mock__line--title"></div>${lines(2, [80, 60])}
-          <div class="mock__bars">${[90, 65, 30, 80, 20, 55, 70].map((h) => `<i style="height:${h}%"></i>`).join('')}</div>
-          ${'<div class="mock__row"><i></i><i></i><i></i></div>'.repeat(3)}</div>`;
-        break;
-      case 'chart':
-        body = `<div class="mock__main"><div class="mock__line mock__line--title"></div>
-          <div class="mock__bars">${[40, 70, 55, 90, 65, 100, 80, 60].map((h) => `<i style="height:${h}%"></i>`).join('')}</div>
-          ${lines(2, [70, 45])}</div>`;
-        break;
-      case 'pipeline':
-        body = `<div class="mock__main"><div class="mock__line mock__line--title"></div>
-          <div class="mock__pipe"><i class="done"></i><b></b><i class="done"></i><b></b><i class="done"></i><b></b><i></i></div>
-          ${lines(4, [90, 75, 85, 50])}</div>`;
-        break;
-      default:
-        body = `<div class="mock__main"><div class="mock__hero"></div><div class="mock__line mock__line--title"></div>${lines(3, [95, 80, 60])}
-          <div class="mock__tiles">${'<i></i>'.repeat(3)}</div></div>`;
-    }
-    return `<div class="mock-cover" style="${vars}"><div class="mock">${bar}<div class="mock__body">${body}</div></div></div>`;
-  }
-
-  function renderFeatured() {
-    const p = projects.find((x) => x.featured) ?? projects[0];
-    $('#featured').innerHTML = `
-      <div class="featured__device" aria-hidden="true">${mockHTML(p)}</div>
-      <svg class="featured__arrow" viewBox="0 0 120 70" fill="none" aria-hidden="true">
-        <path d="M8 62 C 30 60, 70 50, 104 12" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
-        <path d="M84 12 L106 8 L102 30" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <p class="featured__label">${esc(t('work.featured'))}</p>
-      <p class="featured__title">${esc(l(p.title))}</p>
-      <button type="button" class="btn btn--primary magnetic" data-project="${p.id}">${esc(t('work.view'))}</button>`;
+    if (p.image) return `<div class="shot"><img src="${esc(p.image)}" alt="${esc(l(p.title))}" loading="lazy" decoding="async" /></div>`;
+    return `<div class="shot shot--text">${icon('cart', 40)}${(p.cover?.labels ?? [l(p.title)]).map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
   }
 
   function renderProjectFilters() {
@@ -761,27 +545,54 @@ const Render = (() => {
       `<button type="button" data-project-filter="${id}" aria-pressed="${state.projectFilter === id}">${esc(label)}<sup>${String(count(id)).padStart(2, '0')}</sup></button>`;
     $('#project-filters').setAttribute('aria-label', t('work.filterBy'));
     $('#project-filters').innerHTML =
-      `<span class="label">${esc(t('work.filterBy'))}</span>` +
-      [btn('all', t('work.all')), ...projectFilters.map((f) => btn(f.id, l(f.label)))].join('<span class="sep" aria-hidden="true">/</span>');
+      [btn('all', t('work.all')), ...projectFilters.map((f) => btn(f.id, l(f.label)))].join('');
   }
+
+  const FIRST_PROJECTS = 6; // les suivants apparaissent avec « Voir plus »
 
   function renderProjects() {
     const categoryLabel = (id) => l(projectFilters.find((f) => f.id === id)?.label ?? '');
-    $('#projects').innerHTML = projects
-      .filter((p) => state.projectFilter === 'all' || p.category === state.projectFilter)
+    const list = projects.filter((p) => state.projectFilter === 'all' || p.category === state.projectFilter);
+    const limit = state.expanded ? Infinity : FIRST_PROJECTS;
+    $('#projects').innerHTML = list
       .map(
-        (p, i, list) => `
-        <li class="project project--${p.size}${i === list.length - 1 && list.filter((x) => x.size !== 'wide' && x.size !== 'full').length % 2 ? ' project--fill' : ''}" style="--i:${i}">
-          <div class="project__cover">${mockHTML(p)}</div>
+        (p, i) => `
+        <li class="project" style="--i:${i % FIRST_PROJECTS}"${i >= limit ? ' hidden' : ''}>
+          ${mockHTML(p)}
           <div class="project__caption">
             <h3 class="project__title"><a href="${projectHref(p)}" data-project="${p.id}" aria-haspopup="dialog">${esc(l(p.title))}</a></h3>
-            <p class="project__meta">${esc([categoryLabel(p.category), p.client, l(p.year)].filter(Boolean).join(' · '))}</p>
+            <p class="project__meta">${esc([categoryLabel(p.category), p.client].filter(Boolean).join(' · '))}</p>
+            ${p.mockup ? `<p class="project__mockup">${esc(t('work.mockup'))}</p>` : ''}
           </div>
-          <span class="project__glare" aria-hidden="true"></span>
         </li>`,
       )
       .join('');
+    $('#projects-more').hidden = list.length <= limit;
   }
+
+  function showAllProjects() {
+    state.expanded = true;
+    renderProjects();
+    $('#projects').children[FIRST_PROJECTS]?.querySelector('a').focus({ preventScroll: true });
+  }
+
+  /* ---------- Résultats : un projet à la fois, avec le « Résultat » de son étude de cas ---------- */
+  let resultIndex = 0;
+  function renderResults(index = resultIndex) {
+    resultIndex = (index + projects.length) % projects.length;
+    const p = projects[resultIndex];
+    $('#results-stage').innerHTML = `
+      <div class="result">
+        <span class="result__photo">${mockHTML(p)}</span>
+        <p class="result__client">${esc(p.client)}</p>
+        <p class="result__text">${esc(l(p.result))}</p>
+        <p><a class="result__link" href="${projectHref(p)}" data-project="${p.id}">${esc(t('work.view'))}<span class="sr-only"> : ${esc(l(p.title))}</span></a></p>
+      </div>`;
+    $('#results-dots').innerHTML = projects
+      .map((x, i) => `<button type="button" data-result="${i}" aria-pressed="${i === resultIndex}" aria-label="${esc(l(x.title))}"></button>`)
+      .join('');
+  }
+  const nextResult = () => renderResults(resultIndex + 1);
 
   function setProjectFilter(id) {
     state.projectFilter = id;
@@ -805,7 +616,7 @@ const Render = (() => {
     ].filter(Boolean);
     return `
       <button type="button" class="modal__close" data-close aria-label="${esc(t('a11y.close'))}">${icon('x', 18)}</button>
-      <div class="modal__cover${p.image ? ' modal__cover--photo' : ''}">${mockHTML(p)}</div>
+      <div class="modal__cover${p.image ? ' modal__cover--photo' : ''}">${mockHTML(p)}</div>${p.mockup ? `<p class="mockup-note">${esc(t('work.mockup'))}</p>` : ''}
       <div class="modal__body">
         <p class="modal__meta">${esc([p.client, l(p.year)].filter(Boolean).join(' · '))}</p>
         <h2 class="modal__title" id="modal-title">${esc(l(p.title))}</h2>
@@ -820,22 +631,20 @@ const Render = (() => {
   /* ---------- Livraison continue (CI/CD) expliquée aux clients ---------- */
   function renderDelivery() {
     $('#delivery-intro').innerHTML = `
-      <p class="eyebrow">${esc(l(delivery.eyebrow))}</p>
-      <h3 class="delivery__title">${esc(l(delivery.title))}</h3>
-      <p class="delivery__text">${esc(l(delivery.text))}</p>`;
+      <h2 class="title">${esc(l(delivery.title))}</h2>
+      <p class="lead">${esc(l(delivery.text))}</p>`;
     $('#pipeline').innerHTML =
       delivery.steps
         .map(
           (s, i) => `
         <li class="pipeline__step${i === delivery.steps.length - 1 ? ' pipeline__step--live' : ''}" style="--i:${i}">
           <span class="pipeline__node">${icon(s.icon, 22)}</span>
-          <span class="pipeline__num">${String(i + 1).padStart(2, '0')}</span>
-          <h4 class="pipeline__title">${esc(l(s.title))}</h4>
+          <h3 class="pipeline__title">${esc(l(s.title))}</h3>
           <p class="pipeline__text">${esc(l(s.text))}</p>
           ${s.tech ? `<p class="pipeline__tech">${esc(l(s.tech))}</p>` : ''}
         </li>`,
         )
-        .join('') + '<li class="pipeline__pulse" aria-hidden="true"></li>';
+        .join('');
     $('#delivery-benefits').innerHTML = delivery.benefits.map((b) => `<li>${icon('check', 16)}<span>${esc(l(b))}</span></li>`).join('');
   }
 
@@ -844,116 +653,76 @@ const Render = (() => {
     $('#process-steps').innerHTML = processSteps
       .map(
         (s, i) => `
-        <li class="step">
-          <span class="step__line" style="--i:${i}" aria-hidden="true"></span>
-          <span class="step__num">${String(i + 1).padStart(2, '0')}</span>
+        <li class="step reveal" data-anim="${['left', 'up', 'down', 'right'][i % 4]}">
+          <span class="step__num" aria-hidden="true">${i + 1}</span>
           <h3 class="step__title">${esc(l(s.title))}</h3>
           <p class="step__text">${esc(l(s.text))}</p>
-          <ul class="step__tech">${tags(s.tech)}</ul>
+          <ul class="tags">${tags(s.tech)}</ul>
         </li>`,
       )
       .join('');
   }
 
-  /* ---------- Expérience ---------- */
-  function renderExperience() {
-    $('#experience-list').innerHTML = experiences
-      .map((e) => {
-        const open = state.openAccordion === e.id;
-        const missions = e.missions?.length
-          ? `<div class="missions"><p class="missions__title">${esc(t('experience.missions'))}</p>${e.missions
-              .map(
-                (m) => `
-                <article class="mission">
-                  <div class="mission__head"><h4>${esc(l(m.title))}</h4><span>${esc(l(m.period))}</span></div>
-                  <ul class="bullets">${bullets(l(m.highlights))}</ul>
-                  <ul class="tags">${tags(m.stack)}</ul>
-                </article>`,
-              )
-              .join('')}</div>`
-          : '';
-        return `
-        <li>
-          <h3>
-            <button type="button" class="acc__trigger" id="acc-${e.id}" aria-expanded="${open}" aria-controls="acc-panel-${e.id}" data-accordion="${e.id}">
-              <span class="acc__role">${esc(l(e.role))} @ ${esc(e.company)}</span>
-              <span class="acc__period">${esc(l(e.period))}</span>
-              <span class="acc__plus">${icon('plus', 16)}</span>
-            </button>
-          </h3>
-          <div class="acc__panel${open ? ' is-open' : ''}" id="acc-panel-${e.id}" role="region" aria-labelledby="acc-${e.id}">
-            <div>
-              <div class="acc__content">
-                <p class="acc__loc">${esc(l(e.location))}${e.periodDetail ? ` · ${esc(l(e.periodDetail))}` : ''}</p>
-                ${e.summary ? `<p class="acc__summary">${esc(l(e.summary))}</p>` : ''}
-                <ul class="bullets">${bullets(l(e.highlights))}</ul>
-                <ul class="tags">${tags(e.stack)}</ul>
-                ${missions}
-              </div>
-            </div>
+  /* ---------- Frises : formation et expérience ---------- */
+  function timeline(selector, headIcon, items) {
+    $(selector).innerHTML =
+      `<li class="timeline__start" aria-hidden="true">${icon(headIcon, 32)}</li>` +
+      items
+        .map(({ title, org, period, text, more }, i) => {
+          const [a, b] = i % 2 ? ['right', 'left'] : ['left', 'right'];
+          return `
+        <li class="entry${i % 2 ? ' entry--flip' : ''}">
+          <div class="entry__head reveal" data-anim="${a}">
+            <h3 class="entry__title">${esc(title)}</h3>
+            <p class="entry__meta"><strong>${esc(org)}</strong><span>${esc(period)}</span></p>
+          </div>
+          <span class="entry__dot" aria-hidden="true"></span>
+          <div class="entry__text reveal" data-anim="${b}">
+            ${text ? `<p>${esc(text)}</p>` : ''}
+            ${more ?? ''}
           </div>
         </li>`;
-      })
-      .join('');
-    // Les panneaux fermés ne doivent pas être atteignables au clavier.
-    document.querySelectorAll('.acc__panel:not(.is-open)').forEach((p) => (p.inert = true));
+        })
+        .join('');
   }
 
-  function toggleAccordion(id) {
-    const btn = document.getElementById(`acc-${id}`);
-    const panel = document.getElementById(`acc-panel-${id}`);
-    if (!btn || !panel) return;
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    panel.classList.toggle('is-open', open);
-    panel.inert = !open;
-    state.openAccordion = open ? id : null;
-    // Un seul panneau ouvert à la fois.
-    if (open) {
-      experiences
-        .filter((e) => e.id !== id)
-        .forEach((e) => {
-          document.getElementById(`acc-${e.id}`)?.setAttribute('aria-expanded', 'false');
-          const other = document.getElementById(`acc-panel-${e.id}`);
-          if (other) {
-            other.classList.remove('is-open');
-            other.inert = true;
-          }
-        });
-    }
+  const details = (list, stack) =>
+    `<details class="entry__more"><summary>${esc(t('experience.details'))}</summary><ul class="bullets">${bullets(list)}</ul><ul class="tags">${tags(stack)}</ul></details>`;
+
+  function renderExperience() {
+    const items = experiences.flatMap((e) => {
+      const summary = e.summary ? l(e.summary) : '';
+      const points = l(e.highlights);
+      return [
+        {
+          title: l(e.role),
+          org: `${e.company} · ${l(e.location)}`,
+          period: l(e.periodDetail ?? '') || l(e.period),
+          text: summary || points[0],
+          more: details(summary ? points : points.slice(1), e.stack),
+        },
+        // Missions menées dans cette entreprise : une étape chacune.
+        ...(e.missions ?? []).map((m) => ({
+          title: l(m.title),
+          org: `${t('experience.mission')} ${e.company}`,
+          period: l(m.period),
+          text: l(m.highlights)[0],
+          more: details(l(m.highlights).slice(1), m.stack),
+        })),
+      ];
+    });
+    timeline('#experience-list', 'briefcase', items);
   }
 
-  /* ---------- Formation ---------- */
   function renderEducation() {
-    $('#education-list').innerHTML = education
-      .map(
-        (e) => `
-        <li class="edu">
-          <span class="edu__icon">${icon('cap', 20)}</span>
-          <div>
-            <p class="edu__period">${esc(l(e.period))}${e.current ? `<span class="edu__current">${esc(t('education.current'))}</span>` : ''}</p>
-            <h3 class="edu__degree">${esc(l(e.degree))}</h3>
-            <p class="edu__school">${esc(e.school)}${e.country ? ` · ${esc(l(e.country))}` : ''}</p>
-            ${e.details ? `<p class="edu__details">${esc(l(e.details))}</p>` : ''}
-          </div>
-        </li>`,
-      )
-      .join('');
-    $('#awards').innerHTML = education
-      .filter((e) => e.highlight)
-      .map(
-        (e) => `
-        <article class="award">
-          <p class="award__label">${esc(t('education.awards'))}</p>
-          <span class="award__icon">${icon('cap', 24)}</span>
-          <p class="award__date">${esc(l(e.period))}${e.current ? ` · ${esc(t('education.current'))}` : ''}</p>
-          <h3 class="award__title">${esc(l(e.degree))}</h3>
-          <p class="award__school">${esc(e.school)}${e.country ? ` · ${esc(l(e.country))}` : ''}</p>
-          <p class="award__text">${esc(l(e.highlight.text))}</p>
-          <ul class="award__topics">${e.highlight.topics.map((x) => `<li class="tag">${esc(l(x))}</li>`).join('')}</ul>
-        </article>`,
-      )
-      .join('');
+    const items = education.map((e) => ({
+      title: l(e.degree),
+      org: `${e.school}${e.country ? ` · ${l(e.country)}` : ''}`,
+      period: l(e.period) + (e.current ? ` (${t('education.current')})` : ''),
+      text: e.highlight ? l(e.highlight.text) : l(e.details ?? ''),
+      more: e.highlight ? `<ul class="tags">${tags(e.highlight.topics)}</ul>` : '',
+    }));
+    timeline('#education-list', 'cap', items);
   }
 
   /* ---------- Questions fréquentes ---------- */
@@ -971,50 +740,23 @@ const Render = (() => {
 
   /* ---------- Contact & pied de page ---------- */
   function renderContact() {
+    // Email, téléphone et profils : valeur cliquable et bouton copier.
     const phoneHref = `tel:${profile.phone.replace(/\s/g, '')}`;
-    const linkedin = profile.socials.find((s) => s.label === 'LinkedIn' && s.href);
-    const others = profile.socials.filter((s) => s.href && s !== linkedin);
-
-    // Une ligne par moyen de contact : icône, libellé, valeur cliquable, bouton copier (ou lien externe).
-    const method = ({ iconName, label, value, href, copy, external }) => `
+    const method = (iconName, label, value, href, external) => `
       <li class="method">
-        <span class="method__icon">${icon(iconName, 18)}</span>
-        <div class="method__text">
-          <span class="method__label">${esc(label)}</span>
-          <a class="method__value" href="${esc(href)}"${external ? ' target="_blank" rel="me noopener noreferrer"' : ''}>${esc(value)}</a>
-        </div>
-        ${
-          copy
-            ? `<button type="button" class="copy-btn" data-copy="${esc(value)}" aria-label="${esc(t('a11y.copy'))} ${esc(label)}">${icon('copy', 15)}</button>`
-            : `<a class="copy-btn" href="${esc(href)}" target="_blank" rel="me noopener noreferrer" aria-label="${esc(label)}">${icon('arrowUpRight', 15)}</a>`
-        }
+        <span class="method__icon">${icon(iconName, 22)}</span>
+        <span class="method__label">${esc(label)}</span>
+        <a class="method__value" href="${esc(href)}"${external ? ' target="_blank" rel="me noopener noreferrer"' : ''}>${esc(value)}</a>
+        ${external ? '' : `<button type="button" class="copy-btn" data-copy="${esc(value)}" aria-label="${esc(t('a11y.copy'))} ${esc(label)}">${icon('copy', 15)}</button>`}
       </li>`;
-
     $('#contact-info').innerHTML = `
-      <div class="contact__status">
-        <span class="pulse" aria-hidden="true"></span>
-        <div>
-          <strong>${esc(t('hero.available'))}</strong>
-          <span>${esc(t('contact.replyText'))}</span>
-        </div>
-      </div>
+      <p class="contact__status"><span class="pulse" aria-hidden="true"></span>${esc(t('hero.available'))}. ${esc(t('contact.replyText'))}</p>
       <ul class="methods">
-        ${method({ iconName: 'mail', label: t('contact.email'), value: profile.email, href: `mailto:${profile.email}`, copy: true })}
-        ${method({ iconName: 'phone', label: t('contact.phone'), value: profile.phone, href: phoneHref, copy: true })}
-        ${linkedin ? method({ iconName: 'linkedin', label: 'LinkedIn', value: t('contact.profile'), href: linkedin.href, external: true }) : ''}
-        ${others.map((s) => method({ iconName: s.label.toLowerCase(), label: s.label, value: s.href.replace(/^https?:\/\//, ''), href: s.href, external: true })).join('')}
-      </ul>
-      <dl class="contact__facts">
-        <div>
-          <dt>${icon('globe', 15)} ${esc(t('contact.timezone'))}</dt>
-          <dd>${esc(profile.timezone)}<span>${esc(t('contact.timezoneHint'))}</span></dd>
-        </div>
-        <div>
-          <dt>${icon('message', 15)} ${esc(t('contact.languages'))}</dt>
-          <dd>${esc(profile.languages.map((x) => l(x.name)).join(' · '))}</dd>
-        </div>
-      </dl>
-      <a class="btn btn--ghost contact__cv magnetic" href="${esc(l(profile.cv))}" download>${icon('download', 16)} ${esc(t('nav.cv'))}</a>`;
+        ${method('mail', t('contact.email'), profile.email, `mailto:${profile.email}`)}
+        ${method('phone', t('contact.phone'), profile.phone, phoneHref)}
+        ${profile.socials.filter((s) => s.href).map((s) => method(s.label.toLowerCase(), s.label, t('contact.profile'), s.href, true)).join('')}
+        <li class="method"><span class="method__icon">${icon('globe', 22)}</span><span class="method__label">${esc(t('contact.timezone'))}</span><span class="method__value">${esc(profile.timezone.split(' · ')[0])}</span><span class="method__hint">${esc(t('contact.timezoneHint'))}</span></li>
+      </ul>`;
 
     $('#footer-copy').textContent = `© 2026 ${profile.firstName} ${profile.lastName}. ${t('footer.rights')}`;
   }
@@ -1024,9 +766,9 @@ const Render = (() => {
     renderNav();
     renderHero();
     renderExpertise();
-    renderFeatured();
     renderProjectFilters();
     renderProjects();
+    renderResults();
     renderProcess();
     renderExperience();
     renderEducation();
@@ -1034,7 +776,7 @@ const Render = (() => {
     renderContact();
   }
 
-  return { NAV, setSkillFilter, mockHTML, setProjectFilter, caseStudyHTML, toggleAccordion, renderAll };
+  return { NAV, setSkillFilter, mockHTML, setProjectFilter, showAllProjects, renderResults, nextResult, caseStudyHTML, renderAll };
 })();
 
 /* ════════════════════ modal ════════════════════ */
@@ -1501,11 +1243,11 @@ const Contact = (() => {
 /* ════════════════════ main ════════════════════ */
 const Main = (() => {
   const { initContact, refreshContact } = Contact;
-  const { initCounters, initLevels, initMagnetic, initReveal, initScrollEffects, initTilt, splitText, typewriter } = Effects;
+  const { initCounters, initLevels, initReveal, initScrollEffects } = Effects;
   const { applyStaticTranslations, getLang, onLangChange, setLang } = I18n;
   const { closeProject, initModal, openProject, refreshProject } = Modal;
   const { initPalette } = Palette;
-  const { NAV, renderAll, setProjectFilter, setSkillFilter, toggleAccordion } = Render;
+  const { NAV, renderAll, setProjectFilter, setSkillFilter, showAllProjects, renderResults, nextResult } = Render;
   const { initSmoothScroll, lockScroll, scrollToId } = Scroll;
   const { $, $$, copyText, icon, reducedMotion, trapFocus } = Utils;
 
@@ -1520,7 +1262,7 @@ const Main = (() => {
   /* ---------- Menu mobile ---------- */
   const nav = $('#nav');
   const burger = $('#burger');
-  const mobileMenu = $('#mobile-menu');
+  const mobileMenu = $('#menu');
   let releaseMenu = null;
 
   function setMenu(open) {
@@ -1543,44 +1285,15 @@ const Main = (() => {
     }
   }
 
-  /* ---------- Indicateur glissant de l'îlot de navigation ---------- */
   let activeSection = null;
-  const indicator = $('#nav-indicator');
-
-  function moveIndicator(link) {
-    if (!link || !link.offsetParent) {
-      indicator.classList.remove('is-on');
-      return;
-    }
-    const box = indicator.parentElement.getBoundingClientRect();
-    const r = link.getBoundingClientRect();
-    indicator.style.width = `${r.width}px`;
-    indicator.style.transform = `translateX(${r.left - box.left}px)`;
-    indicator.classList.add('is-on');
-  }
-  const activeLink = () => (activeSection ? $(`#nav-links [data-nav="${activeSection}"]`) : null);
-
-  function initIndicator() {
-    const island = $('#nav-island');
-    island.addEventListener('pointerover', (e) => {
-      const link = e.target.closest('.nav__link');
-      if (link) moveIndicator(link);
-    });
-    island.addEventListener('pointerleave', () => moveIndicator(activeLink()));
-    island.addEventListener('focusin', (e) => e.target.matches('.nav__link') && moveIndicator(e.target));
-    island.addEventListener('focusout', () => moveIndicator(activeLink()));
-    window.addEventListener('resize', () => moveIndicator(activeLink()));
-    document.fonts?.ready.then(() => moveIndicator(activeLink()));
-  }
 
   /* ---------- Scroll spy ---------- */
   function setActive(id) {
-    activeSection = id === 'home' ? null : id;
+    activeSection = id;
     $$('[data-nav]').forEach((a) => {
       if (a.dataset.nav === activeSection) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
-    moveIndicator(activeLink());
   }
 
   function initScrollSpy() {
@@ -1588,10 +1301,7 @@ const Main = (() => {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
-        // « À propos » est imbriqué dans « Services » : la section la plus intérieure l'emporte.
-        const shown = NAV.filter((id) => visible.get(id));
-        const el = (id) => document.getElementById(id);
-        const current = shown.find((id) => !shown.some((o) => o !== id && el(id).contains(el(o))));
+        const current = NAV.find((id) => visible.get(id));
         if (current) setActive(current);
       },
       { rootMargin: '-40% 0px -55% 0px' },
@@ -1633,8 +1343,14 @@ const Main = (() => {
         return openProject(project.dataset.project, project.closest('.project') ?? project);
       }
 
-      const acc = e.target.closest('[data-accordion]');
-      if (acc) return toggleAccordion(acc.dataset.accordion);
+      if (e.target.closest('#projects-more')) return showAllProjects();
+
+      const dot = e.target.closest('[data-result]');
+      if (dot) {
+        const i = Number(dot.dataset.result);
+        renderResults(i);
+        return $(`[data-result="${i}"]`).focus();
+      }
 
       const copy = e.target.closest('[data-copy]');
       if (copy && (await copyText(copy.dataset.copy))) {
@@ -1649,7 +1365,16 @@ const Main = (() => {
 
     burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
     document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
-    window.matchMedia('(min-width: 1101px)').addEventListener('change', (m) => m.matches && setMenu(false));
+  }
+
+  /* ---------- Défilement automatique des résultats ---------- */
+  function initResults() {
+    if (reducedMotion()) return;
+    const box = $('#results');
+    let onScreen = false;
+    new IntersectionObserver((entries) => (onScreen = entries[0].isIntersecting)).observe(box);
+    // En pause au survol, au focus clavier et hors de l'écran.
+    setInterval(() => onScreen && !document.hidden && !box.matches(':hover, :focus-within') && nextResult(), 5000);
   }
 
   /* ---------- Preloader ---------- */
@@ -1677,11 +1402,10 @@ const Main = (() => {
   applyStaticTranslations();
   renderAll();
   syncLangButtons();
-  splitText();
   initSmoothScroll();
   initClicks();
   initScrollEffects();
-  initIndicator();
+  initResults();
   initScrollSpy();
   initModal();
   initCounters();
@@ -1691,14 +1415,14 @@ const Main = (() => {
   idle(() => {
     initPalette();
     initContact();
-    initMagnetic();
-    initTilt($('#projects'));
   });
 
   onLangChange(() => {
     renderAll();
     syncLangButtons();
     setActive(activeSection ?? 'home');
+    // Le contenu vient d'être reconstruit : on l'affiche sans rejouer les animations.
+    $$('.reveal').forEach((el) => el.classList.add('is-visible'));
     initCounters();
     refreshProject();
     refreshContact();
@@ -1707,7 +1431,6 @@ const Main = (() => {
 
   hidePreloader().then(() => {
     initReveal();
-    typewriter($('#typed-role'), profile.roles);
     const hash = location.hash.slice(1);
     if (hash && document.getElementById(hash)) scrollToId(hash);
   });

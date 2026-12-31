@@ -7,10 +7,12 @@
     <base href="/" />
     <title>Page introuvable — Safidy Herimampianina</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <style>
+      @font-face {
+        font-family: 'Open Sans';
+        src: url('assets/fonts/open-sans-latin-wght-normal.woff2') format('woff2');
+        font-weight: 300 800;
+      }
       body {
         margin: 0;
         min-height: 100vh;
@@ -18,33 +20,31 @@
         place-items: center;
         text-align: center;
         padding: 20px;
-        color: #f5f5f7;
-        font-family: 'Roboto Mono', monospace;
-        background:
-          radial-gradient(ellipse 80% 60% at 55% 20%, #34414f 0%, transparent 70%),
-          linear-gradient(180deg, #232a33, #1c1c21);
+        color: #fff;
+        font: 400 16px/1.6 'Open Sans', system-ui, sans-serif;
+        background: #22252c;
       }
       h1 {
         margin: 0;
-        font-family: Poppins, sans-serif;
-        font-weight: 800;
+        font-weight: 300;
+        color: #00d7bb;
         font-size: clamp(5rem, 22vw, 11rem);
         line-height: 1;
       }
       p {
         margin: 16px 0 32px;
-        color: #a1a1aa;
+        color: #d3d8df;
       }
       a {
         display: inline-block;
         padding: 12px 22px;
-        background: #f4a261;
-        color: #1a140f;
+        background: #00d7bb;
+        color: #1b1e24;
         text-decoration: none;
-        border-radius: 4px;
+        font-weight: 700;
       }
       a:focus-visible {
-        outline: 2px solid #ffe2b8;
+        outline: 2px solid #fff;
         outline-offset: 3px;
       }
     </style>
