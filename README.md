@@ -61,7 +61,7 @@ Après une modification, rechargez simplement la page, puis lancez `node tools/p
 - **Image de partage** (réseaux sociaux) : `assets/img/og-image.jpg` (1200×630).
 - **CV** : généré à partir de `js/data.js` par `node tools/cv.mjs` (voir « CV » plus bas) ;
   chaque version du site propose le CV de sa langue.
-- **Captures de projets** : voir `assets/img/projects/README.md`. Sans image, une vignette en texte s'affiche : icône et noms de `cover`, puis technologies.
+- **Captures de projets** : voir `assets/img/projects/README.md`. Elles s'affichent dans les études de cas. « Mes réalisations » montre une vignette en texte : icône et noms de `cover`, puis technologies.
 - **Logos** : champ `icon` = slug [Simple Icons](https://simpleicons.org) (ex. `springboot`). Sans slug, une puce s’affiche.
 
 ## Formulaire de contact (EmailJS)

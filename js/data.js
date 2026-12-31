@@ -246,8 +246,8 @@ const projectFilters = [
 
 /**
  * Études de cas, dans l'ordre d'affichage.
- * `image` (optionnel) : chemin d'une capture dans assets/img/projects/ 
- * (vraie capture uniquement). Sans image, la vignette affiche `cover` : une icône, un nom et les technologies.
+ * `cover` : vignette de « Mes réalisations » (une icône et un nom, suivis des technologies).
+ * `image` (optionnel) : vraie capture dans assets/img/projects/, montrée dans l'étude de cas et les résultats.
  * `demoUrl` / `codeUrl` vides = boutons masqués.
  */
 const projects = [
@@ -258,6 +258,7 @@ const projects = [
     client: 'BICI',
     year: { fr: '2024 – aujourd’hui', en: '2024 – present' },
     image: 'assets/img/projects/async.webp',
+    cover: { icon: 'briefcase', labels: ['ASYNC'] },
     summary: {
       fr: 'ERP complet développé chez BICI : ventes, achats, stock, caisse, comptabilité et pilotage réunis dans une seule application.',
       en: 'A full ERP built at BICI: sales, purchasing, inventory, cash desk, accounting and reporting in a single application.',
@@ -387,6 +388,7 @@ const projects = [
     client: 'Ketrika.com',
     year: { fr: '2024 – aujourd’hui', en: '2024 – present' },
     image: 'assets/img/projects/ketrika.webp',
+    cover: { icon: 'ticket', labels: ['Ketrika.com'] },
     summary: {
       fr: 'Refonte d’un site e-commerce et billetterie en ligne avec plan de salle interactif.',
       en: 'E-commerce site redesign and online ticketing with an interactive seating plan.',
