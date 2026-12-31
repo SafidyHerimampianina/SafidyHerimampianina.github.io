@@ -36,7 +36,7 @@ const profile = {
   website: 'https://safidyherimampianina.github.io/',
   // CV de chaque langue, générés par `node tools/cv.mjs` (voir le bloc `cv` plus bas).
   cv: { fr: 'assets/CV_Safidy_Herimampianina.pdf', en: 'assets/CV_Safidy_Herimampianina_EN.pdf' },
-  // Portrait sur fond studio sombre, cadré dans « À propos ». Photo du Hero : assets/img/hero.webp (css/style.css).
+  // Portrait sur fond studio sombre, cadré dans « À propos ».
   photo: 'assets/img/portrait-dark.webp',
   photoSmall: 'assets/img/portrait-dark-560.webp',
   yearsOfExperience: 6,
