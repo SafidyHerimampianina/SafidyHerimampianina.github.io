@@ -287,8 +287,6 @@ const Effects = (() => {
       { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
     );
     $$('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
-    observeOnce($('#process-steps'), (el) => el.classList.add('is-visible'));
-    observeOnce($('#pipeline'), (el) => el.classList.add('is-visible'));
   }
 
   /** Exécute `fn` une seule fois quand l'élément devient visible. */
@@ -466,7 +464,6 @@ const Render = (() => {
       .join('');
     $('#services-team').innerHTML = `${esc(t('expertise.team'))} ${serviceLink('java')}`;
 
-    renderDelivery();
 
     $('#about-text').textContent = l(profile.about);
     $('#about-heading').textContent = l(profile.tagline);
@@ -634,41 +631,6 @@ const Render = (() => {
       </div>`;
   }
 
-  /* ---------- Livraison continue (CI/CD) expliquée aux clients ---------- */
-  function renderDelivery() {
-    $('#delivery-intro').innerHTML = `
-      <h2 class="title">${esc(l(delivery.title))}</h2>
-      <p class="lead">${esc(l(delivery.text))}</p>`;
-    $('#pipeline').innerHTML =
-      delivery.steps
-        .map(
-          (s, i) => `
-        <li class="pipeline__step${i === delivery.steps.length - 1 ? ' pipeline__step--live' : ''}" style="--i:${i}">
-          <span class="pipeline__node">${icon(s.icon, 22)}</span>
-          <h3 class="pipeline__title">${esc(l(s.title))}</h3>
-          <p class="pipeline__text">${esc(l(s.text))}</p>
-          ${s.tech ? `<p class="pipeline__tech">${esc(l(s.tech))}</p>` : ''}
-        </li>`,
-        )
-        .join('');
-    $('#delivery-benefits').innerHTML = delivery.benefits.map((b) => `<li>${icon('check', 16)}<span>${esc(l(b))}</span></li>`).join('');
-  }
-
-  /* ---------- Méthode ---------- */
-  function renderProcess() {
-    $('#process-steps').innerHTML = processSteps
-      .map(
-        (s, i) => `
-        <li class="step reveal" data-anim="${['left', 'up', 'down', 'right'][i % 4]}">
-          <span class="step__num" aria-hidden="true">${i + 1}</span>
-          <h3 class="step__title">${esc(l(s.title))}</h3>
-          <p class="step__text">${esc(l(s.text))}</p>
-          <ul class="tags">${tags(s.tech)}</ul>
-        </li>`,
-      )
-      .join('');
-  }
-
   /* ---------- Frises : formation et expérience ---------- */
   function timeline(selector, headIcon, items) {
     $(selector).innerHTML =
@@ -775,7 +737,6 @@ const Render = (() => {
     renderProjectFilters();
     renderProjects();
     renderResults();
-    renderProcess();
     renderExperience();
     renderEducation();
     renderFaq();

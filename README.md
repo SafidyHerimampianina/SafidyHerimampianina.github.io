@@ -51,7 +51,6 @@ Après une modification, rechargez simplement la page, puis lancez `node tools/p
 | Expériences et missions        | `experiences`                              |
 | Pages de services              | `services`                                 |
 | Formation                      | `education`                                |
-| Étapes « Ma façon de travailler » | `processSteps`                          |
 | Questions fréquentes           | `faq`                                      |
 | Référencement (liens sociaux, employeur, adresses des pages) | `seo`        |
 | Boutons, titres de section…    | `UI_STRINGS` (en bas du fichier)           |
