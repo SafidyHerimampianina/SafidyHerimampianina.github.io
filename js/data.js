@@ -108,56 +108,6 @@ const expertise = [
   },
 ];
 
-/** Livraison continue (CI/CD) expliquée aux clients : le chemin d'une demande jusqu'à la mise en ligne. */
-const delivery = {
-  eyebrow: { fr: 'Livraison continue · CI/CD', en: 'Continuous delivery · CI/CD' },
-  title: {
-    fr: 'De votre demande à la mise en ligne, sans mauvaise surprise',
-    en: 'From your request to launch, with no bad surprises',
-  },
-  text: {
-    fr: 'J’automatise tout le chemin entre une idée et sa mise en ligne. Vous voyez le résultat avant vos utilisateurs, et chaque nouveauté arrive vite, testée, sans interruption de service.',
-    en: 'I automate the whole path from an idea to its release. You see the result before your users do, and every new feature arrives quickly, tested, with no service interruption.',
-  },
-  steps: [
-    {
-      icon: 'message',
-      title: { fr: 'Votre demande', en: 'Your request' },
-      text: { fr: 'Vous décrivez le besoin, je le traduis en tâches claires.', en: 'You describe the need; I turn it into clear tasks.' },
-      tech: 'Agile / Scrum · backlog · user stories',
-    },
-    {
-      icon: 'code',
-      title: { fr: 'Développement', en: 'Development' },
-      text: { fr: 'Je construis la fonctionnalité, étape par étape.', en: 'I build the feature, step by step.' },
-      tech: 'Java / Spring Boot · React · Git flow',
-    },
-    {
-      icon: 'shield',
-      title: { fr: 'Tests automatiques', en: 'Automated tests' },
-      text: { fr: 'Chaque modification est vérifiée avant d’aller plus loin.', en: 'Every change is checked before it moves on.' },
-      tech: 'Tests unitaires · GitHub Actions · GitLab CI',
-    },
-    {
-      icon: 'eye',
-      title: { fr: 'Votre validation', en: 'Your approval' },
-      text: { fr: 'Vous essayez la nouveauté sur une version de démonstration.', en: 'You try it out on a private preview version.' },
-      tech: 'Environnement de staging · revue',
-    },
-    {
-      icon: 'rocket',
-      title: { fr: 'En ligne', en: 'Live' },
-      text: { fr: 'Mise en production en quelques minutes, sans coupure.', en: 'Released in minutes, with no downtime.' },
-      tech: 'Docker · déploiement continu · rollback',
-    },
-  ],
-  benefits: [
-    { fr: 'Des nouveautés livrées en continu, pas tous les trois mois', en: 'New features delivered continuously, not once a quarter' },
-    { fr: 'Pas d’interruption de service pendant les mises à jour', en: 'No service interruption during updates' },
-    { fr: 'Retour à la version précédente en quelques minutes si besoin', en: 'Roll back to the previous version in minutes if needed' },
-  ],
-};
-
 /** Compétences par catégorie (grille filtrable). `icon` = slug Simple Icons (optionnel). */
 const skillCategories = [
   {
@@ -779,41 +729,6 @@ const experiences = [
   },
 ];
 
-const processSteps = [
-  {
-    title: { fr: 'Comprendre votre besoin', en: 'Understanding your needs' },
-    text: {
-      fr: 'Un premier appel pour cerner vos objectifs, vos utilisateurs et vos contraintes.',
-      en: 'A first call to understand your goals, your users and your constraints.',
-    },
-    tech: [{ fr: 'Appel découverte', en: 'Discovery call' }, { fr: 'Cahier des charges', en: 'Specifications' }, 'Agile / Scrum'],
-  },
-  {
-    title: { fr: 'Une proposition claire', en: 'A clear proposal' },
-    text: {
-      fr: 'Je vous propose une solution, un planning et un budget détaillés, sans jargon.',
-      en: 'I propose a solution, a timeline and a detailed budget, without jargon.',
-    },
-    tech: [{ fr: 'Maquettes', en: 'Mockups' }, { fr: 'Devis', en: 'Quote' }, 'UML', { fr: 'Architecture', en: 'Architecture' }],
-  },
-  {
-    title: { fr: 'Construire avec vous', en: 'Building it with you' },
-    text: {
-      fr: 'Développement par étapes, avec des démos régulières pour valider chaque avancée.',
-      en: 'Step-by-step development, with regular demos so you approve every milestone.',
-    },
-    tech: [{ fr: 'Démos régulières', en: 'Regular demos' }, { fr: 'Tests', en: 'Testing' }, 'Code review'],
-  },
-  {
-    title: { fr: 'Mise en ligne & suivi', en: 'Launch & support' },
-    text: {
-      fr: 'Mise en ligne automatisée, prise en main par vos équipes, puis maintenance et évolutions.',
-      en: 'Automated launch, onboarding for your teams, then maintenance and new features.',
-    },
-    tech: ['CI/CD', 'Monitoring', { fr: 'Formation', en: 'Training' }, { fr: 'Maintenance', en: 'Maintenance' }],
-  },
-];
-
 const education = [
   {
     degree: {
@@ -1331,7 +1246,6 @@ const UI_STRINGS = {
     'cv.extras': 'Langues & centres d’intérêt',
     'cv.remote': 'Full remote',
     'cv.portfolio': 'Portfolio et études de cas',
-    'process.title': 'Comment nous travaillerons ensemble',
     'experience.title': 'Expérience professionnelle',
     'experience.missions': 'Missions notables',
     'experience.mission': 'Mission chez',
@@ -1479,7 +1393,6 @@ const UI_STRINGS = {
     'cv.extras': 'Languages & interests',
     'cv.remote': 'Fully remote',
     'cv.portfolio': 'Portfolio and case studies',
-    'process.title': 'How we’ll work together',
     'experience.title': 'Professional experience',
     'experience.missions': 'Notable engagements',
     'experience.mission': 'Assignment at',

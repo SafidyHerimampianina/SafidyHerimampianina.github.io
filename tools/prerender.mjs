@@ -51,8 +51,8 @@ function replaceOnce(html, re, replacement, label) {
 /** Conteneurs remplis par js/script.js (innerHTML) et textes simples (textContent). */
 const CAPTURE_HTML = [
   'nav-socials', 'menu-links', 'about-meta', 'interests', 'stats', 'education-list', 'experience-list', 'levels',
-  'skill-filters', 'skills-grid', 'expertise-cards', 'services-team', 'project-filters', 'projects', 'clients', 'process-steps',
-  'delivery-intro', 'pipeline', 'delivery-benefits', 'faq-list', 'contact-info', 'footer-socials',
+  'skill-filters', 'skills-grid', 'expertise-cards', 'services-team', 'project-filters', 'projects', 'clients',
+  'faq-list', 'contact-info', 'footer-socials',
 ];
 const CAPTURE_TEXT = ['hero-line', 'about-heading', 'about-text', 'footer-copy'];
 
