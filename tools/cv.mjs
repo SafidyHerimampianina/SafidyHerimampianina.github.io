@@ -84,7 +84,9 @@ function school(e, lang) {
   const date = [l(e.period, lang), e.current && t('education.current', lang)].filter(Boolean).join(' · ');
   const topics = e.highlight?.topics?.length
     ? `<p class="stack">${label('cv.topics', lang)} ${escText(e.highlight.topics.map((x) => l(x, lang)).join(', '))}</p>`
-    : '';
+    : e.cvDetails
+      ? `<p class="stack">${label('cv.topics', lang)} ${escText(l(e.details, lang))}</p>`
+      : '';
   return `<article class="entry">
         ${head('h3', l(e.degree, lang), date)}
         <p class="org">${escText(e.school)}${e.country ? ` · ${escText(l(e.country, lang))}` : ''}</p>
