@@ -298,8 +298,9 @@ const projectFilters = [
 ];
 
 /**
- * Études de cas, dans l'ordre d'affichage. `mockup: true` signale une maquette illustrative.
- * `image` (optionnel) : chemin d'une capture dans assets/img/projects/ ; sinon une maquette CSS est générée.
+ * Études de cas, dans l'ordre d'affichage.
+ * `image` (optionnel) : chemin d'une capture dans assets/img/projects/ 
+ * (vraie capture uniquement). Sans image, la vignette affiche `cover` : une icône, un nom et les technologies.
  * `demoUrl` / `codeUrl` vides = boutons masqués.
  */
 const projects = [
@@ -358,8 +359,7 @@ const projects = [
     title: { fr: 'Back-office OMAPI', en: 'OMAPI back-office' },
     client: 'OMAPI',
     year: '2023 – 2024',
-    image: 'assets/img/projects/omapi.webp',
-    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
+    cover: { icon: 'shield', labels: ['OMAPI'] },
     summary: {
       fr: 'Plateforme de gestion de la propriété industrielle avec moteur de formulaires et CRUD génériques.',
       en: 'Industrial property management platform with a form engine and generic CRUD.',
@@ -404,7 +404,7 @@ const projects = [
     title: { fr: 'E-commerce Supermarche.mg & Express.mg', en: 'Supermarche.mg & Express.mg e-commerce' },
     client: 'Supermarche.mg',
     year: '2021 – 2022',
-    cover: { labels: ['supermarche.mg', 'express.mg'] },
+    cover: { icon: 'cart', labels: ['supermarche.mg', 'express.mg'] },
     summary: {
       fr: 'Optimisation et évolution de deux sites e-commerce malgaches : un supermarché en ligne et une plateforme de recharge mobile.',
       en: 'Optimisation and evolution of two Malagasy e-commerce sites: an online supermarket and a mobile top-up platform.',
@@ -486,8 +486,7 @@ const projects = [
     title: { fr: 'PO-BOT — commandes fournisseurs automatiques', en: 'PO-BOT — automatic supplier purchase orders' },
     client: 'Supermarche.mg',
     year: '2021 – 2022',
-    image: 'assets/img/projects/po-bot.webp',
-    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
+    cover: { icon: 'mail', labels: ['PO-BOT'] },
     summary: {
       fr: 'Robot qui envoie automatiquement un email de commande au fournisseur dès qu’un produit atteint son stock minimum.',
       en: 'A bot that automatically emails a purchase order to the supplier as soon as a product reaches its minimum stock.',
@@ -529,8 +528,7 @@ const projects = [
     title: { fr: 'Pipelines CI/CD & Azure Functions — SAFRAM', en: 'CI/CD pipelines & Azure Functions — SAFRAM' },
     client: 'SAFRAM',
     year: '2022 – 2023',
-    image: 'assets/img/projects/safram.webp',
-    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
+    cover: { icon: 'cloud', labels: ['SAFRAM'] },
     summary: {
       fr: 'Automatisation DevOps et processus métier sur Azure, en télétravail pour la France.',
       en: 'DevOps and business process automation on Azure, remote for a French client.',
@@ -562,8 +560,7 @@ const projects = [
     title: { fr: 'Reporting décisionnel Google Data Studio', en: 'Google Data Studio business reporting' },
     client: 'Supermarche.mg',
     year: '2021 – 2022',
-    image: 'assets/img/projects/reporting.webp',
-    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
+    cover: { icon: 'chart', labels: ['Reporting'] },
     summary: {
       fr: 'Requêtes SQL complexes et tableaux de bord pour les équipes de décision.',
       en: 'Complex SQL queries and dashboards for decision-makers.',
@@ -598,8 +595,7 @@ const projects = [
     title: { fr: 'Plateforme e-commerce Inother', en: 'Inother e-commerce platform' },
     client: 'Inother SARLU',
     year: '2019',
-    image: 'assets/img/projects/inother.webp',
-    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
+    cover: { icon: 'cart', labels: ['Inother'] },
     summary: {
       fr: 'Boutique en ligne de produits alimentaires, conçue et déployée en stage.',
       en: 'Online food store, designed and deployed during an internship.',
@@ -1274,7 +1270,6 @@ const UI_STRINGS = {
     'about.figures': 'En chiffres',
     'experience.details': 'Voir le détail',
     'work.more': 'Voir plus',
-    'work.mockup': 'Maquette illustrative',
     'results.title': 'Des résultats concrets',
     'results.pick': 'Choisir un projet',
     'hero.trusted': 'Ils m’ont fait confiance',
@@ -1422,7 +1417,6 @@ const UI_STRINGS = {
     'about.figures': 'Key figures',
     'experience.details': 'See details',
     'work.more': 'Load more',
-    'work.mockup': 'Illustrative mockup',
     'results.title': 'Real results',
     'results.pick': 'Choose a project',
     'hero.trusted': 'Trusted by',

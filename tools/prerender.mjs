@@ -409,8 +409,7 @@ function projectPage(p, lang, snap, date) {
         <p class="modal__meta">${escText([p.client, l(p.year, lang), category].filter(Boolean).join(' · '))}</p>
         <h1 class="modal__title">${escText(title)}</h1>
         <p class="modal__summary">${escText(summary)}</p>
-        <div class="modal__cover case-page__cover${p.image ? ' modal__cover--photo' : ''}">${cover}</div>${p.mockup ? `\n        <p class="mockup-note">${escText(t('work.mockup', lang))}</p>` : ''}
-        <div class="case">
+${p.image ? `        <div class="modal__cover case-page__cover">${cover}</div>\n` : ''}        <div class="case">
           ${blocks}
         </div>${links.length ? `\n        <div class="modal__links">${links.join('')}</div>` : ''}
       </article>`;

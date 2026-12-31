@@ -13,22 +13,7 @@
       <image:loc>https://safidyherimampianina.github.io/assets/img/projects/async.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/omapi.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://safidyherimampianina.github.io/assets/img/projects/ketrika.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/po-bot.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/safram.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/reporting.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/inother.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -44,22 +29,7 @@
       <image:loc>https://safidyherimampianina.github.io/assets/img/projects/async.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/omapi.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://safidyherimampianina.github.io/assets/img/projects/ketrika.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/po-bot.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/safram.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/reporting.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/inother.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -144,9 +114,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/omapi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/omapi/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/omapi.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://safidyherimampianina.github.io/projects/omapi/</loc>
@@ -154,9 +121,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/omapi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/omapi/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/omapi.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://safidyherimampianina.github.io/projets/supermarche/</loc>
@@ -198,9 +162,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/stock/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/stock/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/po-bot.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://safidyherimampianina.github.io/projects/stock/</loc>
@@ -208,9 +169,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/stock/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/stock/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/po-bot.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://safidyherimampianina.github.io/projets/safram/</loc>
@@ -218,9 +176,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/safram/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/safram/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/safram.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://safidyherimampianina.github.io/projects/safram/</loc>
@@ -228,9 +183,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/safram/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/safram/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/safram.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://safidyherimampianina.github.io/projets/reporting/</loc>
@@ -238,9 +190,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/reporting/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/reporting/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/reporting.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://safidyherimampianina.github.io/projects/reporting/</loc>
@@ -248,9 +197,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/reporting/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/reporting/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/reporting.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://safidyherimampianina.github.io/projets/inother/</loc>
@@ -258,9 +204,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/inother/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/inother/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/inother.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://safidyherimampianina.github.io/projects/inother/</loc>
@@ -268,8 +211,5 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safidyherimampianina.github.io/projects/inother/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safidyherimampianina.github.io/projets/inother/" />
     <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://safidyherimampianina.github.io/assets/img/projects/inother.webp</image:loc>
-    </image:image>
   </url>
 </urlset>
