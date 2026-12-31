@@ -595,7 +595,7 @@ const Render = (() => {
     const p = projects[resultIndex];
     $('#results-stage').innerHTML = `
       <div class="result">
-        <span class="result__photo">${mockHTML(p)}</span>
+        <span class="result__photo">${coverHTML(p)}</span>
         <p class="result__client">${esc(p.client)}</p>
         <p class="result__text">${esc(l(p.result))}</p>
         <p><a class="result__link" href="${projectHref(p)}" data-project="${p.id}">${esc(t('work.view'))}<span class="sr-only"> : ${esc(l(p.title))}</span></a></p>

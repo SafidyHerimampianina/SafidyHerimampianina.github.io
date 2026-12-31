@@ -247,7 +247,7 @@ const projectFilters = [
 /**
  * Études de cas, dans l'ordre d'affichage.
  * `cover` : vignette de « Mes réalisations » (une icône et un nom, suivis des technologies).
- * `image` (optionnel) : vraie capture dans assets/img/projects/, montrée dans l'étude de cas et les résultats.
+ * `image` (optionnel) : vraie capture dans assets/img/projects/, montrée dans l'étude de cas.
  * `demoUrl` / `codeUrl` vides = boutons masqués.
  */
 const projects = [
