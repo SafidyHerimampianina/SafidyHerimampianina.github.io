@@ -19,6 +19,12 @@ import { LANGS, ROOT, data, escAttr, escText, findChrome, l, t } from './shared.
 const { profile, projects, experiences, education, cv, seo } = data;
 const NAME = `${profile.firstName} ${profile.lastName}`;
 const SITE = profile.website;
+const FONTS = [400, 600, 700]
+  .map((w) => {
+    const file = fs.readFileSync(path.join(ROOT, `tools/fonts/open-sans-${w}.woff2`)).toString('base64');
+    return `@font-face { font-family: 'Open Sans'; font-weight: ${w}; src: url(data:font/woff2;base64,${file}) format('woff2'); }`;
+  })
+  .join('\n      ');
 
 const bare = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 // Typographie : espace insécable avant les deux-points en français.
@@ -91,13 +97,18 @@ function page(lang) {
   const home = SITE + seo.home[lang];
   const linkedin = profile.socials.find((s) => s.label === 'LinkedIn' && s.href);
   const timezone = profile.timezone.split('·')[0].trim();
+  // Deux lignes : coordonnées, puis liens.
   const contact = [
-    `${escText(l(profile.location, lang))} · ${escText(t('cv.remote', lang))} (${escText(timezone)})`,
-    `<a href="mailto:${profile.email}">${profile.email}</a>`,
-    `<a href="tel:${profile.phone.replace(/\s/g, '')}">${escText(profile.phone)}</a>`,
-    linkedin && `<a href="${escAttr(linkedin.href)}">${escText(bare(linkedin.href))}</a>`,
-    `<a href="${escAttr(home)}">${escText(bare(home))}</a>`,
-  ].filter(Boolean);
+    [
+      `${escText(l(profile.location, lang))} · ${escText(t('cv.remote', lang))} (${escText(timezone)})`,
+      `<a href="mailto:${profile.email}">${profile.email}</a>`,
+      `<a href="tel:${profile.phone.replace(/\s/g, '')}">${escText(profile.phone)}</a>`,
+    ],
+    [
+      linkedin && `<a href="${escAttr(linkedin.href)}">${escText(bare(linkedin.href))}</a>`,
+      `<a href="${escAttr(home)}">${escText(bare(home))}</a>`,
+    ].filter(Boolean),
+  ];
   const skills = cv.skills
     .map((id) => data.skillCategories.find((c) => c.id === id))
     .filter(Boolean)
@@ -115,20 +126,20 @@ function page(lang) {
     <meta name="author" content="${NAME}" />
     <meta name="description" content="${escAttr(l(cv.headline, lang))}" />
     <meta name="keywords" content="${escAttr(keywords)}" />
-    <!-- Polices statiques : une police variable (Inter…) serait exportée en glyphes Type 3, mal lus par les ATS. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Poppins:wght@600;700&amp;display=swap" />
     <style>
+      /* Open Sans, comme le site, en fichiers statiques : la version variable serait exportée en glyphes Type 3, mal lus par les ATS. */
+      ${FONTS}
       @page {
         size: A4;
-        margin: 14mm 16mm 15mm;
+        margin: 12mm 15mm 13mm;
         @bottom-left {
           content: '${footer}';
-          font: 400 7.5pt Lato, sans-serif;
+          font: 400 7.5pt 'Open Sans', sans-serif;
           color: #8b939d;
         }
         @bottom-right {
           content: counter(page) ' / ' counter(pages);
-          font: 400 7.5pt Lato, sans-serif;
+          font: 400 7.5pt 'Open Sans', sans-serif;
           color: #8b939d;
         }
       }
@@ -144,8 +155,8 @@ function page(lang) {
       :root {
         --ink: #1c2026;
         --muted: #59626d;
-        --accent: #b4541a;
-        --rule: #e6ded3;
+        --accent: #04705f; /* turquoise du site, assombri pour rester lisible à l'impression */
+        --rule: #cfe5e0;
       }
       * {
         box-sizing: border-box;
@@ -157,7 +168,7 @@ function page(lang) {
         print-color-adjust: exact;
       }
       body {
-        font: 400 9.3pt/1.4 Lato, 'Helvetica Neue', Arial, sans-serif;
+        font: 400 8.9pt/1.4 'Open Sans', Arial, sans-serif;
         color: var(--ink);
       }
       a {
@@ -168,37 +179,38 @@ function page(lang) {
         font-weight: 700;
       }
       header {
-        padding-bottom: 9pt;
-        border-bottom: 1.5pt solid var(--accent);
+        padding-bottom: 7pt;
+        border-bottom: 2pt solid;
+        border-image: linear-gradient(90deg, #00c281, #06bcc8) 1;
       }
       h1 {
-        font: 700 21pt/1.15 Poppins, sans-serif;
+        font: 700 20pt/1.15 'Open Sans', sans-serif;
         letter-spacing: -0.01em;
       }
       .headline {
         margin-top: 2pt;
-        font: 600 10.5pt/1.35 Poppins, sans-serif;
+        font: 600 10pt/1.35 'Open Sans', sans-serif;
         color: var(--accent);
       }
       .contact {
         margin-top: 6pt;
-        font-size: 8.8pt;
+        font-size: 8.4pt;
         color: var(--muted);
       }
       .contact .item {
         white-space: nowrap;
       }
       .contact .sep {
-        color: #c4b8a8;
+        color: #9fb8b3;
       }
       section {
-        margin-top: 12pt;
+        margin-top: 10pt;
       }
       h2 {
-        margin-bottom: 6pt;
-        padding-bottom: 3pt;
+        margin-bottom: 4pt;
+        padding-bottom: 2pt;
         border-bottom: 0.6pt solid var(--rule);
-        font: 600 9.2pt/1.2 Poppins, sans-serif;
+        font: 700 9pt/1.2 'Open Sans', sans-serif;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--accent);
@@ -208,7 +220,7 @@ function page(lang) {
         margin-top: 2pt;
       }
       .entry + .entry {
-        margin-top: 10pt;
+        margin-top: 7pt;
       }
       .head {
         display: flex;
@@ -218,14 +230,14 @@ function page(lang) {
         break-after: avoid;
       }
       h3 {
-        font: 700 10.2pt/1.3 Lato, sans-serif;
+        font: 700 9.7pt/1.3 'Open Sans', sans-serif;
       }
       h4 {
-        font: 700 9.3pt/1.3 Lato, sans-serif;
+        font: 700 8.9pt/1.3 'Open Sans', sans-serif;
       }
       .date {
         flex-shrink: 0;
-        font-size: 8.6pt;
+        font-size: 8.3pt;
         color: var(--muted);
         font-variant-numeric: tabular-nums;
       }
@@ -239,7 +251,7 @@ function page(lang) {
         color: var(--muted);
       }
       ul {
-        margin-top: 3pt;
+        margin-top: 2pt;
         padding-left: 11pt;
       }
       li {
@@ -251,22 +263,22 @@ function page(lang) {
       }
       .stack {
         margin-top: 2pt;
-        font-size: 8.6pt;
+        font-size: 8.3pt;
         color: var(--muted);
       }
       .stack strong {
         color: var(--ink);
       }
       .label {
-        margin-top: 8pt;
-        font: 700 8pt/1.2 Lato, sans-serif;
+        margin-top: 6pt;
+        font: 700 7.4pt/1.2 'Open Sans', sans-serif;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--muted);
         break-after: avoid;
       }
       .mission {
-        margin-top: 7pt;
+        margin-top: 5pt;
         padding-left: 9pt;
         border-left: 1.2pt solid var(--rule);
         break-inside: avoid;
@@ -277,7 +289,7 @@ function page(lang) {
     <header>
       <h1>${NAME}</h1>
       <p class="headline">${escText(l(cv.headline, lang))}</p>
-      <p class="contact">${contact.map((x) => `<span class="item">${x}</span>`).join('<span class="sep"> · </span>')}</p>
+      <p class="contact">${contact.map((line) => line.map((x) => `<span class="item">${x}</span>`).join('<span class="sep"> · </span>')).join('<br />')}</p>
     </header>
     <main>
       <section>
