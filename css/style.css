@@ -1509,9 +1509,6 @@ a.method__value:hover {
   font-size: 14px;
   color: var(--teal);
 }
-.footer__inner p + p {
-  color: var(--muted);
-}
 .to-top {
   position: fixed;
   right: 24px;
