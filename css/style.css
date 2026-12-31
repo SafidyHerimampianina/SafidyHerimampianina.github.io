@@ -1017,6 +1017,9 @@ html:not(.js) .preloader,
 .project:hover .shot img {
   transform: scale(1.06);
 }
+.shot--photo img {
+  object-position: center;
+}
 .shot--text {
   display: flex;
   flex-direction: column;
@@ -1707,6 +1710,10 @@ a.method__value:hover {
   padding: 10px clamp(24px, 5vw, 48px) 0;
   font-size: 13.5px;
   color: var(--muted);
+}
+.mockup-note a {
+  color: inherit;
+  text-decoration: underline;
 }
 .modal__meta {
   color: var(--muted);

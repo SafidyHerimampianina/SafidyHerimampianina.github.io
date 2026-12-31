@@ -539,8 +539,17 @@ const Render = (() => {
   /* ---------- Réalisations ---------- */
   /** Visuel d'un projet : sa capture ou, à défaut, une vignette avec les noms de domaine. */
   function mockHTML(p) {
-    if (p.image) return `<div class="shot"><img src="${esc(p.image)}" alt="${esc(l(p.title))}" loading="lazy" decoding="async" /></div>`;
+    if (p.image) return `<div class="shot${p.photo ? ' shot--photo' : ''}"><img src="${esc(p.image)}" alt="${esc(l(p.photo?.alt ?? p.title))}" loading="lazy" decoding="async" /></div>`;
     return `<div class="shot shot--text">${icon('cart', 40)}${(p.cover?.labels ?? [l(p.title)]).map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
+  }
+
+  /** Mention sous une image qui n'est pas une capture : maquette, ou photo d'illustration (avec son auteur). */
+  function imageNote(p, className, credit) {
+    if (p.photo) {
+      const by = credit ? ` · <a href="${esc(p.photo.url)}" target="_blank" rel="noopener">${esc(p.photo.author)} / Unsplash</a>` : '';
+      return `<p class="${className}">${esc(t('work.photo'))}${by}</p>`;
+    }
+    return p.mockup ? `<p class="${className}">${esc(t('work.mockup'))}</p>` : '';
   }
 
   function renderProjectFilters() {
@@ -566,7 +575,7 @@ const Render = (() => {
           <div class="project__caption">
             <h3 class="project__title"><a href="${projectHref(p)}" data-project="${p.id}" aria-haspopup="dialog">${esc(l(p.title))}</a></h3>
             <p class="project__meta">${esc([categoryLabel(p.category), p.client].filter(Boolean).join(' · '))}</p>
-            ${p.mockup ? `<p class="project__mockup">${esc(t('work.mockup'))}</p>` : ''}
+            ${imageNote(p, 'project__mockup')}
           </div>
         </li>`,
       )
@@ -620,7 +629,7 @@ const Render = (() => {
     ].filter(Boolean);
     return `
       <button type="button" class="modal__close" data-close aria-label="${esc(t('a11y.close'))}">${icon('x', 18)}</button>
-      <div class="modal__cover${p.image ? ' modal__cover--photo' : ''}">${mockHTML(p)}</div>${p.mockup ? `<p class="mockup-note">${esc(t('work.mockup'))}</p>` : ''}
+      <div class="modal__cover${p.image ? ' modal__cover--photo' : ''}">${mockHTML(p)}</div>${imageNote(p, 'mockup-note', true)}
       <div class="modal__body">
         <p class="modal__meta">${esc([p.client, l(p.year)].filter(Boolean).join(' · '))}</p>
         <h2 class="modal__title" id="modal-title">${esc(l(p.title))}</h2>
@@ -780,7 +789,7 @@ const Render = (() => {
     renderContact();
   }
 
-  return { NAV, setSkillFilter, mockHTML, setProjectFilter, showAllProjects, renderResults, nextResult, caseStudyHTML, renderAll };
+  return { NAV, setSkillFilter, mockHTML, imageNote, setProjectFilter, showAllProjects, renderResults, nextResult, caseStudyHTML, renderAll };
 })();
 
 /* ════════════════════ modal ════════════════════ */

@@ -298,7 +298,8 @@ const projectFilters = [
 ];
 
 /**
- * Études de cas, dans l'ordre d'affichage. `mockup: true` signale une maquette illustrative.
+ * Études de cas, dans l'ordre d'affichage. `mockup: true` signale une maquette illustrative,
+ * `photo` une photo d'illustration (auteur, page d'origine, texte alternatif).
  * `image` (optionnel) : chemin d'une capture dans assets/img/projects/ ; sinon une maquette CSS est générée.
  * `demoUrl` / `codeUrl` vides = boutons masqués.
  */
@@ -358,8 +359,12 @@ const projects = [
     title: { fr: 'Back-office OMAPI', en: 'OMAPI back-office' },
     client: 'OMAPI',
     year: '2023 – 2024',
-    image: 'assets/img/projects/omapi.webp',
-    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
+    image: 'assets/img/projects/omapi-photo.webp',
+    photo: {
+      author: 'Maksym Kaharlytskyi',
+      url: 'https://unsplash.com/photos/file-cabinet-Q9y3LRuuxmg',
+      alt: { fr: 'Tiroir d’archives ouvert, rempli de fiches classées', en: 'Open filing cabinet drawer full of sorted cards' },
+    },
     summary: {
       fr: 'Plateforme de gestion de la propriété industrielle avec moteur de formulaires et CRUD génériques.',
       en: 'Industrial property management platform with a form engine and generic CRUD.',
@@ -486,8 +491,12 @@ const projects = [
     title: { fr: 'PO-BOT — commandes fournisseurs automatiques', en: 'PO-BOT — automatic supplier purchase orders' },
     client: 'Supermarche.mg',
     year: '2021 – 2022',
-    image: 'assets/img/projects/po-bot.webp',
-    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
+    image: 'assets/img/projects/po-bot-photo.webp',
+    photo: {
+      author: 'CHUTTERSNAP',
+      url: 'https://unsplash.com/photos/brown-cardboard-boxes-on-white-metal-rack-BNBA1h-NgdY',
+      alt: { fr: 'Rayonnages d’entrepôt chargés de cartons', en: 'Warehouse racks stacked with boxes' },
+    },
     summary: {
       fr: 'Robot qui envoie automatiquement un email de commande au fournisseur dès qu’un produit atteint son stock minimum.',
       en: 'A bot that automatically emails a purchase order to the supplier as soon as a product reaches its minimum stock.',
@@ -529,8 +538,12 @@ const projects = [
     title: { fr: 'Pipelines CI/CD & Azure Functions — SAFRAM', en: 'CI/CD pipelines & Azure Functions — SAFRAM' },
     client: 'SAFRAM',
     year: '2022 – 2023',
-    image: 'assets/img/projects/safram.webp',
-    mockup: true, // maquette illustrative (pas de capture disponible), signalée sur le site
+    image: 'assets/img/projects/safram-photo.webp',
+    photo: {
+      author: 'James Harrison',
+      url: 'https://unsplash.com/photos/black-laptop-computer-turned-on-on-table-vpOeXr5wmR4',
+      alt: { fr: 'Ordinateur portable affichant du code, posé sur une table', en: 'Laptop showing code on a table' },
+    },
     summary: {
       fr: 'Automatisation DevOps et processus métier sur Azure, en télétravail pour la France.',
       en: 'DevOps and business process automation on Azure, remote for a French client.',
@@ -1275,6 +1288,7 @@ const UI_STRINGS = {
     'experience.details': 'Voir le détail',
     'work.more': 'Voir plus',
     'work.mockup': 'Maquette illustrative',
+    'work.photo': 'Photo d’illustration',
     'results.title': 'Des résultats concrets',
     'results.pick': 'Choisir un projet',
     'hero.trusted': 'Ils m’ont fait confiance',
@@ -1423,6 +1437,7 @@ const UI_STRINGS = {
     'experience.details': 'See details',
     'work.more': 'Load more',
     'work.mockup': 'Illustrative mockup',
+    'work.photo': 'Illustrative photo',
     'results.title': 'Real results',
     'results.pick': 'Choose a project',
     'hero.trusted': 'Trusted by',

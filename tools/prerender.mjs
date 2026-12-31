@@ -68,6 +68,7 @@ function render(source, lang, chrome) {
         html: pick(${JSON.stringify(CAPTURE_HTML)}, 'innerHTML'),
         text: pick(${JSON.stringify(CAPTURE_TEXT)}, 'textContent'),
         covers: Object.fromEntries(projects.map((p) => [p.id, Render.mockHTML(p)])),
+        notes: Object.fromEntries(projects.map((p) => [p.id, Render.imageNote(p, 'mockup-note', true)])),
       });
       let binary = '';
       for (const byte of new TextEncoder().encode(json)) binary += String.fromCharCode(byte);
@@ -368,8 +369,10 @@ function projectPage(p, lang, snap, date) {
   const title = l(p.title, lang);
   const summary = l(p.summary, lang);
   const description = `${summary} ${t('work.stack', lang)}${lang === 'fr' ? ' : ' : ': '}${p.stack.join(', ')}.`;
-  const image = SITE + (p.image ?? 'assets/img/og-image.jpg');
+  // Une photo d'illustration ne représente pas le projet : le partage garde alors l'image du site.
+  const image = SITE + ((!p.photo && p.image) || 'assets/img/og-image.jpg');
   const category = l(data.projectFilters.find((f) => f.id === p.category)?.label, lang);
+  const note = snap.notes[p.id];
   // Même couverture que sur l'accueil, chemins relatifs à la racine et image chargée en priorité (haut de page).
   const cover = snap.covers[p.id].replace(/src="(?!https?:)/g, `src="${root}`).replace(' loading="lazy"', ' fetchpriority="high"');
 
@@ -409,7 +412,7 @@ function projectPage(p, lang, snap, date) {
         <p class="modal__meta">${escText([p.client, l(p.year, lang), category].filter(Boolean).join(' · '))}</p>
         <h1 class="modal__title">${escText(title)}</h1>
         <p class="modal__summary">${escText(summary)}</p>
-        <div class="modal__cover case-page__cover${p.image ? ' modal__cover--photo' : ''}">${cover}</div>${p.mockup ? `\n        <p class="mockup-note">${escText(t('work.mockup', lang))}</p>` : ''}
+        <div class="modal__cover case-page__cover${p.image ? ' modal__cover--photo' : ''}">${cover}</div>${note ? `\n        ${note}` : ''}
         <div class="case">
           ${blocks}
         </div>${links.length ? `\n        <div class="modal__links">${links.join('')}</div>` : ''}
