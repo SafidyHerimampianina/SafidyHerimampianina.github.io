@@ -56,8 +56,7 @@ Après une modification, rechargez simplement la page, puis lancez `node tools/p
 | Référencement (liens sociaux, employeur, adresses des pages) | `seo`        |
 | Boutons, titres de section…    | `UI_STRINGS` (en bas du fichier)           |
 
-- **Photos** : `assets/img/portrait-dark.webp` (« À propos », avec ses versions -560 et -720) et `assets/img/hero.webp`
-  (accueil, en noir et blanc : la couleur vient de `.hero` dans `css/style.css`).
+- **Photos** : `assets/img/portrait-dark.webp` (« À propos », avec ses versions -560 et -720).
 - **Logo** : `assets/img/logo-s.svg` (le « S » seul, couleur héritée) ; `favicon.svg` (icône carrée) ;
   `assets/img/apple-touch-icon.png` (icône iPhone). Le même tracé est intégré dans `index.html` (barre de navigation et preloader).
 - **Image de partage** (réseaux sociaux) : `assets/img/og-image.jpg` (1200×630).
@@ -97,7 +96,7 @@ sur `index.html`, et autorisez aussi cette adresse locale dans **Domains** le te
 
 ## Fonctionnalités
 
-- Écran de chargement (< 1 s), accueil avec photo teintée et parallaxe, en-tête fixe après défilement
+- Écran de chargement (< 1 s), accueil sur fond dégradé, en-tête fixe après défilement
 - Menu plein écran, apparitions au défilement, frises formation et expérience (détails dépliables)
 - Barres de compétences : la longueur représente les années de pratique, calculées depuis `experiences` et `projects`
 - Compétences et réalisations filtrables, « Voir plus » au-delà de six projets, fenêtre d'étude de cas

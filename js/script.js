@@ -335,19 +335,16 @@ const Effects = (() => {
     observeOnce($('#levels'), (el) => el.classList.add('is-visible'));
   }
 
-  /* ---------- En-tête fixe, bouton « haut de page », parallaxe de la photo d'accueil ---------- */
+  /* ---------- En-tête fixe et bouton « haut de page » ---------- */
   function initScrollEffects() {
     const nav = $('#nav');
     const top = $('#to-top');
-    const photo = $('#hero-photo');
-    const reduce = reducedMotion();
     let ticking = false;
     const update = () => {
       ticking = false;
       const y = window.scrollY;
       nav.classList.toggle('is-scrolled', y > 220);
       top.classList.toggle('is-on', y > 400);
-      if (!reduce && y < innerHeight * 1.2) photo.style.transform = `translate3d(0, ${(y * 0.4).toFixed(1)}px, 0)`;
     };
     window.addEventListener(
       'scroll',
