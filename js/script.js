@@ -442,7 +442,9 @@ const Render = (() => {
       ...projects.filter((p) => uses(p.stack)).map((p) => ({ name: p.client, year: firstYear(l(p.year)) })),
     ];
     const since = Math.min(...sources.map((x) => x.year).filter(Boolean));
-    return { since, years: new Date().getFullYear() - since, refs: [...new Set(sources.map((x) => x.name))] };
+    // Durée fixée à la main : pas de « Depuis », qui la contredirait.
+    const time = strength.years ? { years: strength.years } : { since, years: new Date().getFullYear() - since };
+    return { ...time, refs: [...new Set(sources.map((x) => x.name))] };
   }
 
   /* ---------- À propos, compétences, services ---------- */
@@ -494,7 +496,7 @@ const Render = (() => {
     renderSkillFilters();
     renderSkills();
 
-    // La barre représente les années de pratique, déduites des expériences : pas de pourcentage inventé.
+    // La barre représente les années de pratique, déduites des expériences ou fixées par `years` : pas de pourcentage inventé.
     const levels = strengths.map((s) => ({ s, ...strengthEvidence(s) }));
     const scale = Math.max(...levels.map((x) => x.years)) + 1;
     $('#levels').innerHTML = levels
@@ -503,9 +505,9 @@ const Render = (() => {
         return `
         <li class="bar" style="--w:${Math.round((years / scale) * 100)}%">
           <h3 class="bar__name">${esc(l(s.name))}</h3>
-          <div class="bar__track"><span class="bar__fill"><span class="bar__years">${years} ${esc(t('expertise.years'))}</span></span></div>
+          <div class="bar__track"><span class="bar__fill"></span><span class="bar__years">${years} ${esc(t(years > 1 ? 'expertise.years' : 'expertise.year'))}</span></div>
           <p class="bar__text">${esc(l(s.text))}</p>
-          <p class="bar__refs">${esc(t('expertise.since'))} ${since} · ${esc(shown)}</p>
+          <p class="bar__refs">${since ? `${esc(t('expertise.since'))} ${since} · ` : ''}${esc(shown)}</p>
         </li>`;
       })
       .join('');
