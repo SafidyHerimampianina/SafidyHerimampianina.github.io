@@ -98,7 +98,7 @@ sur `index.html`, et autorisez aussi cette adresse locale dans **Domains** le te
 
 - Écran de chargement (< 1 s), accueil sur fond dégradé, en-tête fixe après défilement
 - Menu plein écran, apparitions au défilement, frises formation et expérience (détails dépliables)
-- Barres de compétences : la longueur représente les années de pratique, calculées depuis `experiences` et `projects`
+- Barres de compétences : la longueur représente les années de pratique, calculées depuis `experiences` et `projects`, sauf si `strengths` fixe `years`
 - Compétences et réalisations filtrables, « Voir plus » au-delà de six projets, fenêtre d'étude de cas
 - Résultats des projets en défilement automatique (en pause au survol et au clavier)
 - Palette de commandes **Ctrl/⌘ + K** : navigation, langue, CV, copie de l'email

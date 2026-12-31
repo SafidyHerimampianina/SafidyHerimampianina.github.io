@@ -779,6 +779,7 @@ html:not(.js) .preloader,
   text-transform: uppercase;
 }
 .bar__track {
+  position: relative;
   height: 5px;
   margin: 12px 0 14px;
   background: #15171b;
@@ -806,7 +807,7 @@ html:not(.js) .preloader,
 }
 .bar__years {
   position: absolute;
-  right: -14px;
+  right: 0; /* au bout de la piste : une courte durée ne passe pas sur le titre */
   bottom: 12px;
   font-size: 14px;
   line-height: 1.3;

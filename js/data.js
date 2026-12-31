@@ -256,10 +256,11 @@ const skillCategories = [
  * Points forts affichés à côté de la stack technique.
  * Les années d'usage et les références sont calculées à partir des expériences
  * et des projets dont la stack contient l'une des technologies de `match`.
+ * `years` (optionnel) fixe la durée de pratique réelle, à la place du calcul.
  */
 const strengths = [
   {
-    name: 'Java & Spring Boot',
+    name: 'Java',
     icon: 'openjdk',
     match: ['Java', 'Spring Boot', 'Spring', 'JEE'],
     text: { fr: 'API REST sécurisées, back-offices et applications métier', en: 'Secure REST APIs, back-offices and business applications' },
@@ -273,18 +274,21 @@ const strengths = [
   {
     name: 'React & JavaScript',
     icon: 'react',
+    years: 2,
     match: ['React', 'JavaScript', 'jQuery', 'TypeScript'],
     text: { fr: 'Interfaces web rapides et responsives', en: 'Fast, responsive web interfaces' },
   },
   {
     name: 'DevOps & CI/CD',
     icon: 'docker',
+    years: 1,
     match: ['Docker', 'CI/CD', 'Jenkins', 'Azure DevOps', 'GitHub Actions', 'GitLab CI'],
     text: { fr: 'Pipelines automatisés, conteneurs et Azure DevOps', en: 'Automated pipelines, containers and Azure DevOps' },
   },
   {
-    name: 'PHP & Symfony',
+    name: 'PHP',
     icon: 'php',
+    years: 1,
     match: ['PHP', 'Symfony'],
     text: { fr: 'Sites e-commerce et outils de gestion', en: 'E-commerce sites and management tools' },
   },
@@ -1284,6 +1288,7 @@ const UI_STRINGS = {
     'service.ctaTitle': 'Un besoin de ce type ?',
     'expertise.levels': 'Points forts',
     'expertise.levelsHint': 'Prouvés sur des projets réels',
+    'expertise.year': 'an',
     'expertise.years': 'ans',
     'expertise.since': 'Depuis',
     'expertise.all': 'Tout',
@@ -1431,6 +1436,7 @@ const UI_STRINGS = {
     'service.ctaTitle': 'Need something like this?',
     'expertise.levels': 'Core strengths',
     'expertise.levelsHint': 'Proven on real projects',
+    'expertise.year': 'yr',
     'expertise.years': 'yrs',
     'expertise.since': 'Since',
     'expertise.all': 'All',
