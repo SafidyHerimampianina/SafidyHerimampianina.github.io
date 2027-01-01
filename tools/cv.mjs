@@ -109,7 +109,7 @@ function page(lang) {
   const home = SITE + seo.home[lang];
   const linkedin = profile.socials.find((s) => s.label === 'LinkedIn' && s.href);
   const timezone = profile.timezone.split('·')[0].trim();
-  // Deux lignes : coordonnées, puis LinkedIn. Le portfolio suit, sur sa propre ligne.
+  // Deux lignes : coordonnées, puis LinkedIn. Le portfolio est à droite du nom.
   const contact = [
     [
       `${escText(l(profile.location, lang))} · ${escText(t('cv.remote', lang))} (${escText(timezone)})`,
@@ -214,8 +214,13 @@ function page(lang) {
       .contact .sep {
         color: #9fb8b3;
       }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12pt;
+      }
       .portfolio {
-        margin-top: 4pt;
         font: 700 10pt/1.4 'Open Sans', sans-serif;
         color: var(--accent);
       }
@@ -318,10 +323,12 @@ function page(lang) {
   </head>
   <body>
     <header>
-      <h1>${NAME}</h1>
+      <div class="top">
+        <h1>${NAME}</h1>
+        <a class="portfolio" href="${escAttr(home)}">${GLOBE}<span>${escText(bare(home))}</span></a>
+      </div>
       <p class="headline">${escText(l(cv.headline, lang))}</p>
       <p class="contact">${contact.map((line) => line.map((x) => `<span class="item">${x}</span>`).join('<span class="sep"> · </span>')).join('<br />')}</p>
-      <p class="portfolio"><a href="${escAttr(home)}">${GLOBE}${escText(t('cv.portfolio', lang))}${colon(lang)} <span>${escText(bare(home))}</span></a></p>
     </header>
     <main>
       <section>
