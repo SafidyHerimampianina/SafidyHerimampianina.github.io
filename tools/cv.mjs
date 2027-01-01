@@ -31,6 +31,12 @@ const bare = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 const colon = (lang) => (lang === 'fr' ? ' :' : ':');
 /** Minuscule initiale après un intitulé (« Résultat : des boutiques… »), sauf sigle. */
 const lowerFirst = (s) => (/^\p{Lu}\p{Ll}/u.test(s) ? s[0].toLocaleLowerCase() + s.slice(1) : s);
+/** Aucun tiret long dans le CV : « ASYNC : ERP… », ou une virgule si la suite est déjà une énumération. */
+const title = (s, lang) => s.replace(/ — (.*)$/, (_, rest) => (rest.includes(',') ? `, ${rest}` : `${colon(lang)} ${rest}`));
+/** « ESTIA — École… » devient « ESTIA (École…) ». */
+const org = (s) => s.replace(/ — (.*)$/, ' ($1)');
+/** Périodes : « 2016-2019 » entre deux années, « mai 2023 à mai 2024 » sinon. */
+const period = (s, lang) => s.replace(/^(\d{4}) – (\d{4})/, '$1-$2').replace(/ – /g, lang === 'fr' ? ' à ' : ' to ');
 /** Études de cas d'un même client : dans le titre d'une mission ou le nom d'une entreprise. */
 const casesFor = (text) => projects.filter((p) => text.includes(p.client));
 /** Étude de cas d'une mission : celle indiquée par `project`, sinon par le client cité dans le titre. */
@@ -64,15 +70,15 @@ function experience(e, lang) {
     .map((m) => {
       const cases = missionCases(m, lang);
       return `<div class="mission">
-          ${head('h4', l(m.title, lang), l(m.period, lang), cases.length === 1 ? caseURL(cases[0], lang) : '')}
+          ${head('h4', title(l(m.title, lang), lang), period(l(m.period, lang), lang), cases.length === 1 ? caseURL(cases[0], lang) : '')}
           ${list(l(m.highlights, lang), cases, lang)}
           ${stack(m.stack, lang)}
         </div>`;
     })
     .join('');
   return `<article class="entry">
-        ${head('h3', l(e.role, lang), when(e, lang))}
-        <p class="org">${escText(e.company)} · ${escText(l(e.location, lang))}</p>
+        ${head('h3', title(l(e.role, lang), lang), period(when(e, lang), lang))}
+        <p class="org">${escText(org(e.company))} · ${escText(l(e.location, lang))}</p>
         ${e.summary ? `<p class="summary">${escText(l(e.summary, lang))}</p>` : ''}
         ${list(l(e.highlights, lang), casesFor(e.company).filter((p) => !(e.missions ?? []).some((m) => m.project === p.id)), lang)}
         ${stack(e.stack, lang)}
@@ -88,8 +94,8 @@ function school(e, lang) {
       ? `<p class="stack">${label('cv.topics', lang)} ${escText(l(e.details, lang))}</p>`
       : '';
   return `<article class="entry">
-        ${head('h3', l(e.degree, lang), date)}
-        <p class="org">${escText(e.school)}${e.country ? ` · ${escText(l(e.country, lang))}` : ''}</p>
+        ${head('h3', title(l(e.degree, lang), lang), period(date, lang))}
+        <p class="org">${escText(org(e.school))}${e.country ? ` · ${escText(l(e.country, lang))}` : ''}</p>
         ${topics}
       </article>`;
 }
@@ -99,7 +105,7 @@ function page(lang) {
   const home = SITE + seo.home[lang];
   const linkedin = profile.socials.find((s) => s.label === 'LinkedIn' && s.href);
   const timezone = profile.timezone.split('·')[0].trim();
-  // Deux lignes : coordonnées, puis liens.
+  // Deux lignes : coordonnées, puis LinkedIn. Le portfolio a son propre bouton.
   const contact = [
     [
       `${escText(l(profile.location, lang))} · ${escText(t('cv.remote', lang))} (${escText(timezone)})`,
@@ -108,7 +114,6 @@ function page(lang) {
     ],
     [
       linkedin && `<a href="${escAttr(linkedin.href)}">${escText(bare(linkedin.href))}</a>`,
-      `<a href="${escAttr(home)}">${escText(bare(home))}</a>`,
     ].filter(Boolean),
   ];
   const skills = cv.skills
@@ -116,15 +121,15 @@ function page(lang) {
     .filter(Boolean)
     .map((c) => `<p>${`<strong>${escText(l(c.label, lang))}${colon(lang)}</strong>`} ${escText(c.skills.map((s) => l(s.name, lang)).join(', '))}</p>`)
     .join('\n        ');
-  const languages = profile.languages.map((x) => `${l(x.name, lang)} — ${lowerFirst(l(x.level, lang))}`).join(' · ');
+  const languages = profile.languages.map((x) => `${l(x.name, lang)} (${lowerFirst(l(x.level, lang))})`).join(' · ');
   const keywords = [...new Set(data.strengths.flatMap((s) => s.match))].join(', ');
-  const footer = `${NAME} — ${t('cv.title', lang)}`;
+  const footer = `${NAME}, ${t('cv.title', lang)}`;
 
   return `<!doctype html>
 <html lang="${lang}">
   <head>
     <meta charset="utf-8" />
-    <title>${escText(`${NAME} — ${t('cv.title', lang)} · ${l(profile.title, lang)}`)}</title>
+    <title>${escText(`${NAME}, ${t('cv.title', lang)} · ${l(profile.title, lang)}`)}</title>
     <meta name="author" content="${NAME}" />
     <meta name="description" content="${escAttr(l(cv.headline, lang))}" />
     <meta name="keywords" content="${escAttr(keywords)}" />
@@ -181,6 +186,7 @@ function page(lang) {
         font-weight: 700;
       }
       header {
+        position: relative;
         padding-bottom: 7pt;
         border-bottom: 2pt solid;
         border-image: linear-gradient(90deg, #00c281, #06bcc8) 1;
@@ -204,6 +210,31 @@ function page(lang) {
       }
       .contact .sep {
         color: #9fb8b3;
+      }
+      /* Bouton en haut à droite, placé après les coordonnées dans le texte pour les logiciels de tri. */
+      .portfolio {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 5pt 11pt 6pt;
+        border-radius: 4pt;
+        background: var(--accent);
+        color: #fff;
+        text-align: center;
+      }
+      .portfolio strong {
+        display: block;
+        font-size: 10.5pt;
+      }
+      .portfolio span {
+        font-size: 8pt;
+        text-decoration: underline;
+        text-underline-offset: 1.5pt;
+      }
+      h4 a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 1.5pt;
       }
       section {
         margin-top: 10pt;
@@ -292,6 +323,7 @@ function page(lang) {
       <h1>${NAME}</h1>
       <p class="headline">${escText(l(cv.headline, lang))}</p>
       <p class="contact">${contact.map((line) => line.map((x) => `<span class="item">${x}</span>`).join('<span class="sep"> · </span>')).join('<br />')}</p>
+      <a class="portfolio" href="${escAttr(home)}"><strong>${escText(t('cv.portfolio', lang))}</strong> <span>${escText(bare(home))}</span></a>
     </header>
     <main>
       <section>
