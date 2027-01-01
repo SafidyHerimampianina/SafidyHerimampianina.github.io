@@ -26,6 +26,10 @@ const FONTS = [400, 600, 700]
   })
   .join('\n      ');
 
+/** Icône « site web » (globe), décorative. */
+const GLOBE =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>';
+
 const bare = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 // Typographie : espace insécable avant les deux-points en français.
 const colon = (lang) => (lang === 'fr' ? ' :' : ':');
@@ -105,7 +109,7 @@ function page(lang) {
   const home = SITE + seo.home[lang];
   const linkedin = profile.socials.find((s) => s.label === 'LinkedIn' && s.href);
   const timezone = profile.timezone.split('·')[0].trim();
-  // Deux lignes : coordonnées, puis LinkedIn. Le portfolio a son propre bouton.
+  // Deux lignes : coordonnées, puis LinkedIn. Le portfolio suit, sur sa propre ligne.
   const contact = [
     [
       `${escText(l(profile.location, lang))} · ${escText(t('cv.remote', lang))} (${escText(timezone)})`,
@@ -186,7 +190,6 @@ function page(lang) {
         font-weight: 700;
       }
       header {
-        position: relative;
         padding-bottom: 7pt;
         border-bottom: 2pt solid;
         border-image: linear-gradient(90deg, #00c281, #06bcc8) 1;
@@ -211,23 +214,18 @@ function page(lang) {
       .contact .sep {
         color: #9fb8b3;
       }
-      /* Bouton en haut à droite, placé après les coordonnées dans le texte pour les logiciels de tri. */
       .portfolio {
-        position: absolute;
-        top: 0;
-        right: 0;
-        padding: 5pt 11pt 6pt;
-        border-radius: 4pt;
-        background: var(--accent);
-        color: #fff;
-        text-align: center;
+        margin-top: 4pt;
+        font: 700 10pt/1.4 'Open Sans', sans-serif;
+        color: var(--accent);
       }
-      .portfolio strong {
-        display: block;
-        font-size: 10.5pt;
+      .portfolio svg {
+        width: 10.5pt;
+        height: 10.5pt;
+        margin-right: 4pt;
+        vertical-align: -1.6pt;
       }
       .portfolio span {
-        font-size: 8pt;
         text-decoration: underline;
         text-underline-offset: 1.5pt;
       }
@@ -323,7 +321,7 @@ function page(lang) {
       <h1>${NAME}</h1>
       <p class="headline">${escText(l(cv.headline, lang))}</p>
       <p class="contact">${contact.map((line) => line.map((x) => `<span class="item">${x}</span>`).join('<span class="sep"> · </span>')).join('<br />')}</p>
-      <a class="portfolio" href="${escAttr(home)}"><strong>${escText(t('cv.portfolio', lang))}</strong> <span>${escText(bare(home))}</span></a>
+      <p class="portfolio"><a href="${escAttr(home)}">${GLOBE}${escText(t('cv.portfolio', lang))}${colon(lang)} <span>${escText(bare(home))}</span></a></p>
     </header>
     <main>
       <section>
