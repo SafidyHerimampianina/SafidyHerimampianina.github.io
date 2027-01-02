@@ -531,6 +531,15 @@ html:not(.js) .preloader,
   line-height: 1.45;
 }
 
+.hero__available {
+  display: block;
+  margin-top: 6px;
+  text-wrap: balance;
+  font-size: clamp(17px, 1.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 /* ---------- À propos ---------- */
 .about__grid {
   display: grid;
