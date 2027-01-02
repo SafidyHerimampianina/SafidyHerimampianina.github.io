@@ -54,7 +54,7 @@ const CAPTURE_HTML = [
   'skill-filters', 'skills-grid', 'expertise-cards', 'services-team', 'project-filters', 'projects', 'clients',
   'faq-list', 'contact-info', 'footer-socials',
 ];
-const CAPTURE_TEXT = ['hero-line', 'about-heading', 'about-text', 'footer-copy'];
+const CAPTURE_TEXT = ['hero-line', 'hero-available', 'about-heading', 'about-text', 'footer-copy'];
 
 /**
  * Ouvre la page dans Chrome sans fenêtre (profil temporaire neuf à chaque fois) et récupère le contenu

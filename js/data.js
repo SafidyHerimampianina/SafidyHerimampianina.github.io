@@ -17,8 +17,8 @@ const profile = {
   initials: 'SH',
   title: { fr: 'Développeur Full Stack Senior', en: 'Senior Full Stack Developer' },
   heroLine: {
-    fr: 'Développeur Full Stack Senior · Java / JavaScript / TypeScript · Full remote depuis Madagascar',
-    en: 'Senior Full Stack Developer · Java / JavaScript / TypeScript · Fully remote from Madagascar',
+    fr: 'Développeur Full Stack Senior · Java / JavaScript / TypeScript',
+    en: 'Senior Full Stack Developer · Java / JavaScript / TypeScript',
   },
   // Phrase d'accroche affichée en grand dans « À propos ».
   tagline: {
@@ -26,9 +26,10 @@ const profile = {
     en: 'I build web applications that save your teams time, and I handle everything from the idea to the launch.',
   },
   location: { fr: 'Antananarivo, Madagascar', en: 'Antananarivo, Madagascar' },
+  // Affichée sous le titre, en haut du site et des CV.
   availability: {
-    fr: 'Disponible en full remote, pour des équipes à Madagascar et à l’international',
-    en: 'Available for full remote work, with teams in Madagascar and worldwide',
+    fr: 'Disponible en freelance à temps partiel, à distance',
+    en: 'Available for part-time freelance work, remotely',
   },
   phone: '+261 34 47 973 32',
   timezone: 'GMT+3 · Antananarivo',
@@ -256,7 +257,7 @@ const projects = [
     category: 'web',
     title: { fr: 'ASYNC — ERP de gestion d’entreprise', en: 'ASYNC — business management ERP' },
     client: 'BICI',
-    year: { fr: '2024 – aujourd’hui', en: '2024 – present' },
+    year: { fr: 'Depuis 2024', en: 'Since 2024' },
     image: 'assets/img/projects/async.webp',
     cover: { icon: 'briefcase', labels: ['ASYNC'] },
     summary: {
@@ -386,7 +387,7 @@ const projects = [
     category: 'web',
     title: { fr: 'E-commerce & billetterie Ketrika.com', en: 'Ketrika.com e-commerce & ticketing' },
     client: 'Ketrika.com',
-    year: { fr: '2024 – aujourd’hui', en: '2024 – present' },
+    year: { fr: 'Depuis 2024', en: 'Since 2024' },
     image: 'assets/img/projects/ketrika.webp',
     cover: { icon: 'ticket', labels: ['Ketrika.com'] },
     summary: {
@@ -578,7 +579,7 @@ const experiences = [
     role: { fr: 'Développeur Full Stack', en: 'Full Stack Developer' },
     company: 'BICI',
     location: { fr: 'Madagascar', en: 'Madagascar' },
-    period: { fr: '2020 – aujourd’hui', en: '2020 – present' },
+    period: { fr: 'Depuis janvier 2020', en: 'Since January 2020' },
     summary: {
       fr: 'Projets internes, projets pour des clients locaux et interventions à distance sur des projets internationaux en tant que consultant.',
       en: 'Internal projects, projects for local clients and remote work on international projects as a consultant.',
@@ -606,7 +607,7 @@ const experiences = [
       {
         title: { fr: 'ASYNC — ERP de gestion d’entreprise', en: 'ASYNC — business management ERP' },
         project: 'async', // étude de cas liée dans le CV
-        period: { fr: '2024 – aujourd’hui', en: '2024 – present' },
+        period: { fr: 'Depuis 2024', en: 'Since 2024' },
         highlights: {
           fr: [
             'ERP interne développé chez BICI depuis le lancement du projet en 2024',
@@ -625,7 +626,7 @@ const experiences = [
       },
       {
         title: { fr: 'Ketrika.com — e-commerce & billetterie en ligne', en: 'Ketrika.com — e-commerce & online ticketing' },
-        period: { fr: '2024 – aujourd’hui', en: '2024 – present' },
+        period: { fr: 'Depuis 2024', en: 'Since 2024' },
         highlights: {
           fr: [
             'Mainteneur du projet depuis 2024',

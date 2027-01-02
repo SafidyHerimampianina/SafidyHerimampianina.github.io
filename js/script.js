@@ -428,6 +428,7 @@ const Render = (() => {
 
   /* ---------- Accueil ---------- */
   function renderHero() {
+    $('#hero-available').textContent = l(profile.availability);
     $('#hero-line').textContent = l(profile.heroLine).replaceAll(' · ', '\u00a0· '); // le point reste en fin de ligne
     $('#clients').innerHTML = clients.map((c) => `<li>${esc(c)}</li>`).join('');
   }

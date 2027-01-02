@@ -203,6 +203,10 @@ function page(lang) {
         font: 600 10pt/1.35 'Open Sans', sans-serif;
         color: var(--accent);
       }
+      .available {
+        margin-top: 1pt;
+        font: 600 9.2pt/1.35 'Open Sans', sans-serif;
+      }
       .contact {
         margin-top: 6pt;
         font-size: 8.4pt;
@@ -328,6 +332,7 @@ function page(lang) {
         <a class="portfolio" href="${escAttr(home)}">${GLOBE}<span>${escText(bare(home))}</span></a>
       </div>
       <p class="headline">${escText(l(cv.headline, lang))}</p>
+      <p class="available">${escText(l(profile.availability, lang))}</p>
       <p class="contact">${contact.map((line) => line.map((x) => `<span class="item">${x}</span>`).join('<span class="sep"> · </span>')).join('<br />')}</p>
     </header>
     <main>
